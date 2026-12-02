@@ -4,7 +4,7 @@
 
 const SHOP_NAME   = "Pause Barbier";
 const BARBER_NAME = "Zakaria";
-const AREA        = "[AREA]";                          // e.g. "le Plateau et Rosemont"
+const AREA        = "Montréal";                          // e.g. "le Plateau et Rosemont"
 const MAP_QUERY   = "Plateau-Mont-Royal, Montréal, QC"; // general area only, never a street address
 
 const BOOKING_URL = "https://squareup.com/appointments/book/PLACEHOLDER";
