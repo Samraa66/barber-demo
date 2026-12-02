@@ -246,7 +246,13 @@ button { font: inherit; color: inherit; }
    2. Services
    ========================================================================= */
 .services__layout { display: grid; gap: 3rem; }
-.services__photo { aspect-ratio: 4 / 5; overflow: hidden; background: var(--mist); }
+.services__photo { position: relative; aspect-ratio: 4 / 5; overflow: hidden; background: var(--mist); }
+/* Photo of the service being pointed at, laid over the main one (desktop) */
+.services__layer {
+  position: absolute; inset: 0; width: 100%; height: 100%; object-fit: cover;
+  filter: var(--photo-filter); opacity: 0; transition: opacity .45s var(--ease);
+}
+.services__photo.is-swapped .services__layer { opacity: 1; }
 
 .service-list { margin: 2.5rem 0 1.5rem; border-bottom: 1px solid var(--rule); }
 .service {
@@ -261,7 +267,9 @@ button { font: inherit; color: inherit; }
 .service__btn::after { content: ""; position: absolute; inset: 0; }
 .service__btn:focus-visible::after { outline: 2px solid var(--ink); outline-offset: 2px; }
 @media (hover: hover) { .service:hover { background: var(--mist); padding-inline: 1rem; } }
-.service__time { grid-column: 2; align-self: start; margin-top: .4rem; text-align: right; white-space: nowrap; color: var(--graphite); font-size: .875rem; }
+/* Duration, drawn as a line: the longer the line, the longer the pause (60 min = full length) */
+.service__time { grid-column: 1; display: flex; align-items: center; gap: .75rem; margin-top: .75rem; white-space: nowrap; color: var(--graphite); font-size: .875rem; font-variant-numeric: tabular-nums; }
+.service__line { width: calc(var(--m) / 60 * 9rem); height: 1.5px; background: var(--ink); }
 .service__name { font-size: 1.3rem; font-weight: 400; line-height: 1.3; }
 .service__price { font-size: 1.3rem; font-weight: 400; line-height: 1.3; font-variant-numeric: tabular-nums; white-space: nowrap; }
 .service__desc { grid-column: 1; margin: .35rem 0 0; max-width: 52ch; color: var(--graphite); font-size: 1rem; }
@@ -315,6 +323,38 @@ button { font: inherit; color: inherit; }
    ========================================================================= */
 .band { height: clamp(280px, 62vh, 720px); overflow: hidden; background: var(--mist); }
 .band img { width: 100%; height: 100%; object-fit: cover; object-position: var(--pos, center); filter: grayscale(1) brightness(1.3) contrast(.88); }
+
+/* With JS (and motion allowed) the band is pinned while the page "pauses": the photo starts as
+   the logo's two bars and widens until it fills the screen. --p goes 0 → 1, set by setupBand(). */
+.band-stage.is-live {
+  --p: 0;
+  --w0: 12%;  /* width of each bar at the start */
+  --g0: 7%;   /* gap between the bars at the start */
+  --i0: 10%;  /* space above and below the bars at the start */
+  height: 190svh;
+}
+.band-stage.is-live .band {
+  position: sticky; top: var(--header-h);
+  height: calc(100svh - var(--header-h));
+  background: var(--paper);
+  --w: calc(var(--w0) + (50% - var(--w0)) * var(--p));
+  --g: calc(var(--g0) * (1 - var(--p)));
+  --i: calc(var(--i0) * (1 - var(--p)));
+  clip-path: polygon(
+    calc(50% - var(--g) / 2 - var(--w)) var(--i),
+    calc(50% - var(--g) / 2) var(--i),
+    calc(50% - var(--g) / 2) calc(100% - var(--i)),
+    calc(50% + var(--g) / 2) calc(100% - var(--i)),
+    calc(50% + var(--g) / 2) var(--i),
+    calc(50% + var(--g) / 2 + var(--w)) var(--i),
+    calc(50% + var(--g) / 2 + var(--w)) calc(100% - var(--i)),
+    calc(50% - var(--g) / 2 - var(--w)) calc(100% - var(--i))
+  );
+}
+.band-stage.is-live .band img { transform: scale(calc(1.12 - .12 * var(--p))); }
+@media (min-width: 900px) {
+  .band-stage.is-live { --w0: 6.5%; --g0: 4%; --i0: 8%; height: 210svh; }
+}
 
 /* =========================================================================
    FAQ

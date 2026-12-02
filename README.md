@@ -14,6 +14,7 @@ Nearly every setting is at the **top of `script.js`**.
 ## Change prices
 Edit `SERVICES` in `script.js`. For example, `{ id: "cut", price: 35, minutes: 30 }`.
 `plus: true` displays the price as an add-on ("+15 $" / "+$15").
+`minutes` is shown as a line under each service: the longer the line, the longer the appointment (60 min = full length).
 Service names and descriptions are in the translations (`services.cut.name`, `services.cut.desc`, …).
 To add a service, add a line to `SERVICES` with a new `id`, then add `services.<id>.name` and `services.<id>.desc` in **both** `fr` and `en`.
 
@@ -32,6 +33,8 @@ All image URLs are in `IMAGES` in `script.js`: `heroA` and `heroB` (the two tall
 - For the client's own photos, put them in an `images/` folder and use paths like `"images/cut-1.jpg"`.
 - Optional: `position: "35% center"` chooses which part of a photo stays visible when it's cropped.
 - All photos are shown in black and white (`--photo-filter` in `styles.css`) so they look like one set and match the logo. Delete that filter line to show them in colour.
+- `serviceShots` holds one photo per service: on a computer, the services photo switches to it when the visitor points at that service.
+- The `band` photo opens out of the logo's two pause bars as the visitor scrolls (it's simply shown full width when the visitor has turned off animations).
 - Also update the `og:image` link in `index.html`. It's the preview image when the link is shared.
 
 ## Booking

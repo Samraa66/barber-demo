@@ -66,7 +66,20 @@ const IMAGES = {
     alt: { fr: "Dégradé à la tondeuse vu de dos, sous un éclairage annulaire",
            en: "Clipper fade seen from behind, under a ring light" },
   },
-  /* Full-width photo between the about section and the questions */
+  /* One photo per service: the services photo switches to it when a service is pointed at (desktop).
+     A service without a photo here keeps the main services photo. */
+  serviceShots: {
+    cutBeard: { src: "https://images.unsplash.com/photo-1517832606299-7ae9b720a186",
+                alt: { fr: "Taille de barbe aux ciseaux", en: "Beard being trimmed with scissors" } },
+    beard:    { src: "https://images.unsplash.com/photo-1599351431202-1e0f0137899a",
+                alt: { fr: "Contour au rasoir près de l'oreille", en: "Razor lineup near the ear" } },
+    kids:     { src: "https://images.unsplash.com/photo-1622296089863-eb7fc530daa8",
+                alt: { fr: "Jeune client avec un dégradé et une raie tracée", en: "Young client with a fade and a hard part" } },
+    houseCall:{ src: "https://images.unsplash.com/photo-1621605815971-fbc98d665033",
+                alt: { fr: "Tondeuses, ciseaux et peigne prêts à partir", en: "Clippers, scissors and comb ready to go" } },
+  },
+  /* Full-width photo between the about section and the questions.
+     It opens out of the logo's two pause bars as the visitor scrolls. */
   band: {
     src: "https://images.unsplash.com/photo-1585747860715-2ba37e788b70",
     alt: { fr: "Intérieur d'un salon de barbier, chaises alignées devant les miroirs",
@@ -397,13 +410,13 @@ function renderStatus() {
 function renderServices() {
   const list = document.getElementById("service-list");
   list.innerHTML = SERVICES.map(s => `
-    <li class="service">
+    <li class="service" data-service="${s.id}">
       <h3 class="service__name">
         <button type="button" class="service__btn" data-book-service="${s.id}">${t(`services.${s.id}.name`)}<span class="visually-hidden">, ${t("services.book")}</span></button>
       </h3>
       <span class="service__price">${formatPrice(s.price, s.plus)}</span>
       <p class="service__desc">${t(`services.${s.id}.desc`)}</p>
-      ${s.minutes ? `<span class="service__time">${t("services.min", { n: s.minutes })}</span>` : ""}
+      ${s.minutes ? `<span class="service__time"><span class="service__line" style="--m:${s.minutes}" aria-hidden="true"></span>${t("services.min", { n: s.minutes })}</span>` : ""}
     </li>`).join("");
 }
 
@@ -596,6 +609,59 @@ function setupLightbox() {
   });
 }
 
+/* ---------- Services photo follows the service being pointed at ---------- */
+
+function setupServicePhotos() {
+  const fig = document.querySelector(".services__photo");
+  const list = document.getElementById("service-list");
+  if (!fig || !list || !matchMedia("(hover: hover) and (min-width: 900px)").matches) return;
+  const layer = document.createElement("img");
+  layer.className = "services__layer";
+  layer.alt = "";
+  layer.setAttribute("aria-hidden", "true");
+  fig.appendChild(layer);
+  let current = null;
+  const show = id => {
+    if (id === current) return;
+    current = id;
+    const shot = id && IMAGES.serviceShots[id];
+    if (!shot) { fig.classList.remove("is-swapped"); return; }
+    layer.onload = () => { if (current === id) fig.classList.add("is-swapped"); };
+    fig.classList.remove("is-swapped");
+    layer.src = imgUrl(shot.src, 800);
+    if (layer.complete) layer.onload();
+  };
+  list.addEventListener("mouseover", e => show(e.target.closest(".service")?.dataset.service));
+  list.addEventListener("focusin", e => show(e.target.closest(".service")?.dataset.service));
+  list.addEventListener("mouseleave", () => show(null));
+  list.addEventListener("focusout", e => { if (!list.contains(e.relatedTarget)) show(null); });
+  // warm the cache so the first swap is instant
+  Object.values(IMAGES.serviceShots).forEach(shot => { new Image().src = imgUrl(shot.src, 800); });
+}
+
+/* ---------- The photo band opens out of the logo's two pause bars ---------- */
+
+function setupBand() {
+  const stage = document.querySelector(".band-stage");
+  if (!stage || matchMedia("(prefers-reduced-motion: reduce)").matches) return;
+  stage.classList.add("is-live");
+  const band = stage.querySelector(".band");
+  let ticking = false;
+  const update = () => {
+    ticking = false;
+    const r = stage.getBoundingClientRect();
+    const travel = r.height - band.offsetHeight;
+    const stickyTop = parseFloat(getComputedStyle(band).top) || 0;
+    const raw = travel > 0 ? (stickyTop - r.top) / travel : 1;
+    const x = Math.min(1, Math.max(0, raw));
+    stage.style.setProperty("--p", (x * x * (3 - 2 * x)).toFixed(4)); // smoothstep
+  };
+  const onScroll = () => { if (!ticking) { ticking = true; requestAnimationFrame(update); } };
+  addEventListener("scroll", onScroll, { passive: true });
+  addEventListener("resize", onScroll);
+  update();
+}
+
 /* ---------- Booking panel ---------- */
 
 const booking = { service: "cut", home: false };
@@ -708,6 +774,8 @@ document.getElementById("year").textContent = new Date().getFullYear();
 applyLinks();
 applyLanguage(loadLang());
 setupHeader();
+setupServicePhotos();
+setupBand();
 setupLightbox();
 setupBooking();
 injectSchema();
