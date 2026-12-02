@@ -32,6 +32,7 @@ To add a service, add a line to `SERVICES` with a new `id`, then add `services.<
 ## Change photos
 All image URLs are in `IMAGES` in `script.js`: `heroA` and `heroB` (the two tall photos at the top, which echo the two bars of the logo), `services`, `about`, `band` (the full-width photo before the questions) and 8 gallery photos, each with French and English alt text.
 - On a computer the 8 gallery photos are shown as tall bars side by side (like the logo's pause bars), and the one being pointed at widens. On phones they're a grid.
+- **Top clips:** `heroA.video` and `heroB.video` are short muted clips that loop in the two bars (`small` for phones, `large` for computers, `poster` while loading). The round II button pauses them. The `heroA`/`heroB` photos show instead for visitors who've turned off animations or are saving data. The clips come from Mixkit (free licence) and are linked from Mixkit's servers: before launch, download them into the project (e.g. `videos/`) and change the links. To use the client's own clips, keep them short (8–12 s), vertical and under ~4 MB.
 - Unsplash links are resized automatically.
 - For the client's own photos, put them in an `images/` folder and use paths like `"images/cut-1.jpg"`.
 - Optional: `position: "35% center"` chooses which part of a photo stays visible when it's cropped.

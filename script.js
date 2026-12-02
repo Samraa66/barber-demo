@@ -48,14 +48,23 @@ const HOURS = [
    ========================================================================= */
 
 const IMAGES = {
-  /* The two tall photos at the top of the page (the logo's "pause" bars). Bright photos work best. */
+  /* The two tall bars at the top of the page (the logo's "pause" bars).
+     Each plays a short muted clip in a loop; the photo is shown instead when the visitor has
+     turned off animations or is saving data, and while the clip loads.
+     Clips: Mixkit (free licence). Before launch, download them into the project and point to the local files. */
   heroA: {
+    video: { small: "https://assets.mixkit.co/videos/40128/40128-360.mp4",   // phones
+             large: "https://assets.mixkit.co/videos/40128/40128-720.mp4",   // computers
+             poster: "https://assets.mixkit.co/videos/40128/40128-thumb-720-0.jpg" },
     src: "https://images.unsplash.com/photo-1593702275687-f8b402bf1fb5",
     alt: { fr: "Barbier qui termine un dégradé net à la tondeuse",
            en: "Barber finishing a clean fade with clippers" },
     position: "62% center",  // optional: which part of the photo to keep when cropped
   },
   heroB: {
+    video: { small: "https://assets.mixkit.co/videos/43242/43242-360.mp4",
+             large: "https://assets.mixkit.co/videos/43242/43242-720.mp4",
+             poster: "https://assets.mixkit.co/videos/43242/43242-thumb-720-0.jpg" },
     src: "https://images.unsplash.com/photo-1534297635766-a262cdcb8ee4",
     alt: { fr: "Barbier à lunettes qui coupe à la tondeuse",
            en: "Barber in glasses cutting with clippers" },
@@ -142,6 +151,8 @@ const translations = {
     "bookNow": "Prendre rendez-vous",
 
     "hero.tagline": "Coupes, dégradés et barbes à Montréal. Au salon ou chez toi, sur rendez-vous.",
+    "hero.pause": "Mettre les vidéos en pause",
+    "hero.play": "Relancer les vidéos",
 
     "services.title": "Services",
     "services.intro": "Touche un service pour le réserver.",
@@ -239,6 +250,8 @@ const translations = {
     "bookNow": "Book an appointment",
 
     "hero.tagline": "Cuts, fades and beards in Montreal. In the shop or at your place, by appointment.",
+    "hero.pause": "Pause the videos",
+    "hero.play": "Play the videos",
 
     "services.title": "Services",
     "services.intro": "Tap a service to book it.",
@@ -506,6 +519,7 @@ function applyLanguage(lang) {
   renderHours();
   renderStatus();
   renderBooking();
+  document.dispatchEvent(new Event("langchange"));
 }
 
 /* ---------- Header, menu, sticky book bar ---------- */
@@ -607,6 +621,40 @@ function setupLightbox() {
     if (Math.abs(dx) > 50) show(index + (dx < 0 ? 1 : -1));
     startX = null;
   });
+}
+
+/* ---------- Hero clips, with a pause button drawn like the logo's II ---------- */
+
+let heroPaused = false;
+function setupHeroVideos() {
+  const btn = document.querySelector(".hero__pause");
+  if (!btn || matchMedia("(prefers-reduced-motion: reduce)").matches || navigator.connection?.saveData) return;
+  const size = innerWidth < 900 ? "small" : "large";
+  const videos = [["hero-a", IMAGES.heroA], ["hero-b", IMAGES.heroB]].filter(([, img]) => img.video).map(([id, img]) => {
+    const v = document.createElement("video");
+    v.className = "hero__video";
+    v.muted = true; v.loop = true; v.playsInline = true; v.autoplay = true; v.preload = "auto";
+    v.setAttribute("muted", ""); v.setAttribute("playsinline", ""); v.setAttribute("aria-hidden", "true");
+    v.poster = img.video.poster;
+    v.src = img.video[size];
+    document.getElementById(id).after(v);
+    return v;
+  });
+  if (!videos.length) return;
+  btn.hidden = false;
+  const label = () => btn.setAttribute("aria-label", t(heroPaused ? "hero.play" : "hero.pause"));
+  const play = () => videos.forEach(v => v.play().catch(() => {}));
+  btn.addEventListener("click", () => {
+    heroPaused = !heroPaused;
+    btn.dataset.state = heroPaused ? "paused" : "playing";
+    heroPaused ? videos.forEach(v => v.pause()) : play();
+    label();
+  });
+  label();
+  document.addEventListener("langchange", label);
+  // Only play while the top of the page is on screen
+  new IntersectionObserver(([e]) => { if (!e.isIntersecting) videos.forEach(v => v.pause()); else if (!heroPaused) play(); })
+    .observe(document.querySelector(".hero__bars"));
 }
 
 /* ---------- Services photo follows the service being pointed at ---------- */
@@ -775,6 +823,7 @@ applyLinks();
 applyLanguage(loadLang());
 setupHeader();
 setupServicePhotos();
+setupHeroVideos();
 setupBand();
 setupLightbox();
 setupBooking();
