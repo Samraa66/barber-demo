@@ -45,9 +45,9 @@ const HOURS = [
 
 const IMAGES = {
   hero: {
-    src: "https://images.unsplash.com/photo-1503951914875-452162b0f3f1",
-    alt: { fr: "Barbier rasant un client au rasoir droit dans une lumière tamisée",
-           en: "Barber giving a client a straight-razor shave in low, moody light" },
+    src: "https://images.unsplash.com/photo-1593702275687-f8b402bf1fb5",
+    alt: { fr: "Barbier qui termine un dégradé net à la tondeuse dans un salon lumineux",
+           en: "Barber finishing a clean fade with clippers in a bright shop" },
   },
   about: {
     src: "https://images.unsplash.com/photo-1581803118522-7b72a50f7e9f",
@@ -59,9 +59,9 @@ const IMAGES = {
     { src: "https://images.unsplash.com/photo-1585747860715-2ba37e788b70",
       alt: { fr: "Intérieur d'un salon de barbier avec chaises en cuir et murs de brique",
              en: "Barbershop interior with leather chairs and brick walls" } },
-    { src: "https://images.unsplash.com/photo-1593702275687-f8b402bf1fb5",
-      alt: { fr: "Dégradé net réalisé à la tondeuse sur un client barbu",
-             en: "Clean skin fade being finished with clippers on a bearded client" } },
+    { src: "https://images.unsplash.com/photo-1654097801176-cb1795fd0c5e",
+      alt: { fr: "Dégradé à la tondeuse vu de dos, sous un éclairage annulaire",
+             en: "Clipper fade seen from behind, under a ring light" } },
     { src: "https://images.unsplash.com/photo-1517832606299-7ae9b720a186",
       alt: { fr: "Taille de barbe aux ciseaux, en noir et blanc",
              en: "Beard being trimmed with scissors, in black and white" } },

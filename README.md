@@ -39,7 +39,7 @@ All text is in the `translations` object in `script.js`, with `fr` and `en` side
 French is the default. The visitor's choice is remembered in `localStorage`.
 
 ## Colours & fonts
-These are the CSS variables at the top of `styles.css`: `--bg` (white background), `--text`, `--brass` (gold accent), etc. The hero and photo viewer stay dark on purpose so text over photos stays readable.
+These are the CSS variables at the top of `styles.css`: `--bg` (white background), `--text`, `--brass` (gold accent), etc. The hero photo has a white wash over it (`.hero__shade`) so the dark text stays readable; if you swap the hero photo, a bright image works best.
 Fonts are Fraunces (headings), Barlow (text) and Barlow Condensed (labels), loaded from Google Fonts in `index.html`.
 
 ## Deploy to Netlify
