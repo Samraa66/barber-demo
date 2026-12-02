@@ -16,8 +16,8 @@
   --section: clamp(4.5rem, 10vw, 8.5rem); /* space above/below sections */
   --ease: cubic-bezier(.2, .7, .2, 1);
 
-  /* One shared photo treatment so stock and real photos sit together */
-  --photo-filter: saturate(.78) contrast(1.03);
+  /* One shared photo treatment: black and white, like the logo, so every photo reads as one set */
+  --photo-filter: grayscale(1) contrast(1.08) brightness(1.03);
 }
 
 /* =========================================================================
@@ -179,9 +179,21 @@ button { font: inherit; color: inherit; }
 .hero__brand { text-align: center; display: grid; justify-items: center; }
 .hero__logo img { width: min(70vw, 320px); }
 .hero__tagline {
-  max-width: 30ch; margin: 1.5rem 0 1.75rem;
+  max-width: 30ch; margin: 1.5rem 0 .75rem;
   color: var(--graphite); font-weight: 300; font-size: 1.125rem; line-height: 1.5;
 }
+
+/* Live status: "Open today until 7 PM" / "On pause. Back tomorrow at 10 AM." */
+.hero__status {
+  display: inline-flex; align-items: center; gap: .6rem;
+  margin: 0 0 1.75rem; font-size: .9375rem; color: var(--graphite);
+}
+.hero__status.is-open { color: var(--ink); }
+.open-dot { width: 7px; height: 7px; border-radius: 50%; background: var(--ink); }
+@media (prefers-reduced-motion: no-preference) {
+  .open-dot { animation: breathe 2.4s ease-in-out infinite; }
+}
+@keyframes breathe { 50% { opacity: .25; } }
 
 .hero__bars { display: grid; grid-template-columns: 1fr 1fr; gap: 8px; }
 .hero__bar { overflow: hidden; height: 62svh; min-height: 360px; background: var(--mist); }
@@ -200,7 +212,8 @@ button { font: inherit; color: inherit; }
   }
   .hero__brand { justify-items: start; text-align: left; padding-left: 2vw; }
   .hero__logo img { width: clamp(260px, 26vw, 360px); }
-  .hero__tagline { margin: 2rem 0 2.25rem; font-size: 1.25rem; }
+  .hero__tagline { margin: 2rem 0 1rem; font-size: 1.25rem; }
+  .hero__status { margin-bottom: 2.25rem; }
   .hero__bars { gap: 12px; }
   .hero__bar { height: calc(100svh - var(--header-h) - 3.5rem); min-height: 520px; max-height: 900px; }
 }
@@ -237,13 +250,21 @@ button { font: inherit; color: inherit; }
 
 .service-list { margin: 2.5rem 0 1.5rem; border-bottom: 1px solid var(--rule); }
 .service {
+  position: relative;
   display: grid; grid-template-columns: 1fr auto; column-gap: 1.5rem;
   padding: 1.4rem 0;
   border-top: 1px solid var(--rule);
+  transition: padding .3s var(--ease), background-color .3s var(--ease);
 }
+/* The whole row is one button (stretched from the service name) that opens the booking panel */
+.service__btn { all: unset; cursor: pointer; }
+.service__btn::after { content: ""; position: absolute; inset: 0; }
+.service__btn:focus-visible::after { outline: 2px solid var(--ink); outline-offset: 2px; }
+@media (hover: hover) { .service:hover { background: var(--mist); padding-inline: 1rem; } }
+.service__time { grid-column: 2; align-self: start; margin-top: .4rem; text-align: right; white-space: nowrap; color: var(--graphite); font-size: .875rem; }
 .service__name { font-size: 1.3rem; font-weight: 400; line-height: 1.3; }
 .service__price { font-size: 1.3rem; font-weight: 400; line-height: 1.3; font-variant-numeric: tabular-nums; white-space: nowrap; }
-.service__desc { grid-column: 1 / -1; margin: .35rem 0 0; max-width: 52ch; color: var(--graphite); font-size: 1rem; }
+.service__desc { grid-column: 1; margin: .35rem 0 0; max-width: 52ch; color: var(--graphite); font-size: 1rem; }
 
 .services__note { color: var(--graphite); font-size: .9375rem; margin-bottom: 2rem; }
 
@@ -255,9 +276,9 @@ button { font: inherit; color: inherit; }
 /* =========================================================================
    3. Gallery — tight mosaic
    ========================================================================= */
-.gallery { background: var(--mist); }
 
-.gallery__grid { display: grid; grid-template-columns: repeat(2, 1fr); gap: 6px; }
+
+.gallery__grid { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 6px; }
 .gallery__btn {
   display: block; width: 100%; height: 100%; aspect-ratio: 4 / 5;
   padding: 0; border: 0; cursor: zoom-in; overflow: hidden; background: var(--rule);
@@ -270,11 +291,29 @@ button { font: inherit; color: inherit; }
 .gallery__item:first-child .gallery__btn, .gallery__item:last-child .gallery__btn { aspect-ratio: 3 / 2; }
 
 @media (min-width: 900px) {
-  .gallery__grid { grid-template-columns: repeat(4, 1fr); gap: 8px; }
+  .gallery__grid { grid-template-columns: repeat(4, minmax(0, 1fr)); gap: 8px; }
   .gallery__item:first-child { grid-row: span 2; }
   .gallery__item:first-child .gallery__btn { aspect-ratio: auto; }
   .gallery__item:last-child .gallery__btn { aspect-ratio: auto; }
 }
+
+/* =========================================================================
+   The ritual — four steps, in order
+   ========================================================================= */
+.ritual__steps { list-style: none; margin: 0; padding: 0; display: grid; gap: 2.5rem 2rem; }
+.ritual__step { border-top: 1px solid var(--ink); padding-top: 1.25rem; }
+.ritual__num { display: block; font-weight: 300; font-size: 3rem; line-height: 1; margin-bottom: 1.5rem; font-variant-numeric: tabular-nums; }
+.ritual__title { font-size: 1.3rem; margin-bottom: .5rem; }
+.ritual__step p { margin: 0; color: var(--graphite); max-width: 34ch; }
+
+@media (max-width: 639px) {
+  .ritual__steps { gap: 0; }
+  .ritual__step { display: grid; grid-template-columns: 3rem 1fr; padding: 1.25rem 0 1.5rem; border-top-color: var(--rule); }
+  .ritual__step:first-child { border-top-color: var(--ink); }
+  .ritual__num { grid-row: span 2; font-size: 2rem; margin: 0; }
+}
+@media (min-width: 640px) { .ritual__steps { grid-template-columns: repeat(2, 1fr); } }
+@media (min-width: 1100px) { .ritual__steps { grid-template-columns: repeat(4, 1fr); } }
 
 /* =========================================================================
    4. About
@@ -292,7 +331,7 @@ button { font: inherit; color: inherit; }
 /* =========================================================================
    5. Hours & area
    ========================================================================= */
-.hours { background: var(--mist); }
+.ritual, .about, .faq { background: var(--mist); }
 .hours__layout { display: grid; gap: 3rem; }
 
 .hours__table { width: 100%; max-width: 520px; border-collapse: collapse; margin: 1.5rem 0 2rem; }
@@ -317,6 +356,32 @@ button { font: inherit; color: inherit; }
 @media (min-width: 900px) {
   .hours__layout { grid-template-columns: 5fr 6fr; gap: 7vw; align-items: center; }
   .hours__map { aspect-ratio: 1 / 1; }
+}
+
+/* =========================================================================
+   FAQ
+   ========================================================================= */
+.faq__layout { display: grid; gap: 2rem; }
+.faq__list { border-bottom: 1px solid var(--rule); }
+.faq details { border-top: 1px solid var(--rule); }
+.faq summary {
+  display: flex; justify-content: space-between; align-items: center; gap: 1.5rem;
+  padding: 1.35rem 0; cursor: pointer; list-style: none;
+  font-size: 1.1875rem;
+}
+.faq summary::-webkit-details-marker { display: none; }
+/* A plus that turns into a minus */
+.faq summary::after {
+  content: ""; flex: none; width: 14px; height: 14px;
+  background: linear-gradient(var(--ink), var(--ink)) center / 100% 1.5px no-repeat,
+              linear-gradient(var(--ink), var(--ink)) center / 1.5px 100% no-repeat;
+  transition: background-size .3s var(--ease);
+}
+.faq details[open] summary::after { background-size: 100% 1.5px, 1.5px 0; }
+.faq details p { margin: 0 0 1.5rem; max-width: 60ch; color: var(--graphite); }
+
+@media (min-width: 900px) {
+  .faq__layout { grid-template-columns: 5fr 7fr; gap: 7vw; align-items: start; }
 }
 
 /* =========================================================================
@@ -385,6 +450,56 @@ button { font: inherit; color: inherit; }
 
 @media (max-width: 899px) { .site-footer { padding-bottom: 6.5rem; } }
 @media (min-width: 900px) { .book-bar { display: none; } }
+
+/* =========================================================================
+   Booking panel — slides in from the right (bottom sheet on phones)
+   ========================================================================= */
+.sheet {
+  margin: 0 0 0 auto; padding: 0; border: 0;
+  width: min(460px, 100vw); max-width: none;
+  height: 100vh; height: 100dvh; max-height: none;
+  background: var(--paper); color: var(--ink);
+  overflow-y: auto; overscroll-behavior: contain;
+}
+.sheet::backdrop { background: rgba(22, 22, 22, .28); }
+.sheet__inner { padding: 1.25rem var(--pad) 2rem; display: grid; gap: 1.5rem; }
+.sheet__head { display: flex; justify-content: space-between; align-items: center; }
+.sheet__title { font-weight: 300; font-size: 1.75rem; }
+.sheet__close { width: 44px; height: 44px; margin-right: -10px; display: grid; place-items: center; background: none; border: 0; cursor: pointer; }
+.sheet__close svg { width: 22px; height: 22px; fill: none; stroke: var(--ink); stroke-width: 1.5; }
+
+.sheet__group { margin: 0; padding: 0; border: 0; min-width: 0; }
+.sheet__legend { padding: 0; margin-bottom: .5rem; text-transform: uppercase; letter-spacing: .2em; font-size: .75rem; font-weight: 500; color: var(--graphite); }
+
+.option {
+  position: relative;
+  display: grid; grid-template-columns: 1fr auto auto; align-items: baseline; gap: 1rem;
+  padding: 1rem; margin-top: -1px;
+  border: 1px solid var(--rule); cursor: pointer;
+}
+.option input { position: absolute; opacity: 0; pointer-events: none; }
+.option:has(input:checked) { border-color: var(--ink); z-index: 1; box-shadow: inset 3px 0 0 var(--ink); }
+.option:has(input:focus-visible) { outline: 2px solid var(--ink); outline-offset: 2px; z-index: 2; }
+.option__name { font-size: 1.0625rem; }
+.option__meta { font-size: .875rem; color: var(--graphite); }
+.option__price { grid-column: 3; font-variant-numeric: tabular-nums; min-width: 3.5rem; text-align: right; }
+
+.sheet__total { display: flex; justify-content: space-between; align-items: baseline; padding-top: 1rem; border-top: 1px solid var(--ink); }
+.sheet__total strong { font-weight: 400; font-size: 1.75rem; }
+.sheet__total small { font-size: .8125rem; color: var(--graphite); }
+.sheet__note { margin: -.75rem 0 0; padding: .85rem 1rem; background: var(--mist); font-size: .875rem; }
+
+@media (max-width: 599px) {
+  .sheet { margin: auto 0 0; width: 100vw; height: auto; max-height: 92dvh; }
+}
+@media (prefers-reduced-motion: no-preference) {
+  .sheet[open] { animation: sheet-in .4s var(--ease); }
+}
+@media (prefers-reduced-motion: no-preference) and (max-width: 599px) {
+  .sheet[open] { animation-name: sheet-up; }
+}
+@keyframes sheet-in { from { transform: translateX(100%); } }
+@keyframes sheet-up { from { transform: translateY(100%); } }
 
 /* =========================================================================
    Lightbox

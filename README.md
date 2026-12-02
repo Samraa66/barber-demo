@@ -12,7 +12,7 @@ Nearly every setting is at the **top of `script.js`**.
    The visible name on the page comes from `SHOP_NAME`.
 
 ## Change prices
-Edit `SERVICES` in `script.js`. For example, `{ id: "cut", price: 35 }`.
+Edit `SERVICES` in `script.js`. For example, `{ id: "cut", price: 35, minutes: 30 }`.
 `plus: true` displays the price as an add-on ("+15 $" / "+$15").
 Service names and descriptions are in the translations (`services.cut.name`, `services.cut.desc`, …).
 To add a service, add a line to `SERVICES` with a new `id`, then add `services.<id>.name` and `services.<id>.desc` in **both** `fr` and `en`.
@@ -31,12 +31,20 @@ All image URLs are in `IMAGES` in `script.js`: `heroA` and `heroB` (the two tall
 - Unsplash links are resized automatically.
 - For the client's own photos, put them in an `images/` folder and use paths like `"images/cut-1.jpg"`.
 - Optional: `position: "35% center"` chooses which part of a photo stays visible when it's cropped.
-- All photos get the same light desaturation (`--photo-filter` in `styles.css`) so they look like one set.
+- All photos are shown in black and white (`--photo-filter` in `styles.css`) so they look like one set and match the logo. Delete that filter line to show them in colour.
 - Also update the `og:image` link in `index.html`. It's the preview image when the link is shared.
 
-## Change the booking link
+## Booking
 Set `BOOKING_URL` in `script.js` to the Square Appointments page.
-Every "Réserver / Book now" button uses it, including the sticky mobile bar.
+Every "Prendre rendez-vous / Book" button, and every service row, opens a booking panel: the visitor picks a service and "in the shop / at your place", sees the total, then continues to Square or sends a pre-filled WhatsApp message.
+While `BOOKING_URL` still contains `PLACEHOLDER`, the Square button shows a short "demo" note instead of opening a broken page.
+
+## Open / on-pause status
+The line under the tagline ("Ouvert aujourd'hui jusqu'à 19 h" or "En pause. De retour demain à 10 h.") is worked out from `HOURS` in the shop's time zone (`TIME_ZONE`).
+
+## Link preview & Google
+- `images/og.png` is the picture shown when the link is shared (WhatsApp, iMessage, Facebook). The `og:image` and `og:url` tags in `index.html` point to the GitHub Pages address: change them if the site moves to its own domain.
+- `script.js` adds schema.org `BarberShop` data (name, phone, hours, area) so Google can show it in search.
 
 ## Edit text / translations
 All text is in the `translations` object in `script.js`, with `fr` and `en` side by side and the same keys in each.

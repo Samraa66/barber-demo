@@ -11,9 +11,12 @@
   <meta property="og:type" content="website">
   <meta property="og:title" content="Pause Barbier — Barbier à Montréal">
   <meta property="og:description" content="Coupes, dégradés, taille de barbe et service à domicile à Montréal. Réservez en ligne.">
-  <meta property="og:image" content="https://images.unsplash.com/photo-1593702275687-f8b402bf1fb5?auto=format&fit=crop&w=1200&h=630&q=75">
+  <meta property="og:image" content="https://samraa66.github.io/barber-demo/images/og.png">
   <meta property="og:locale" content="fr_CA">
   <meta property="og:locale:alternate" content="en_CA">
+  <meta property="og:image:width" content="1200">
+  <meta property="og:image:height" content="630">
+  <meta property="og:url" content="https://samraa66.github.io/barber-demo/">
   <meta name="twitter:card" content="summary_large_image">
 
   <!-- Favicon: the two "pause" bars from the logo -->
@@ -23,7 +26,7 @@
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
   <link rel="preconnect" href="https://images.unsplash.com">
   <link href="https://fonts.googleapis.com/css2?family=Jost:wght@300;400;500&display=swap" rel="stylesheet">
-  <link rel="stylesheet" href="styles.css?v=5">
+  <link rel="stylesheet" href="styles.css?v=6">
   <script>document.documentElement.classList.add("js");</script>
 </head>
 <body>
@@ -68,6 +71,7 @@
           <img src="images/logo.png" width="529" height="170" alt="Pause Barbier" data-shop-alt>
         </h1>
         <p class="hero__tagline" data-i18n="hero.tagline"></p>
+        <p class="hero__status" id="open-status" aria-live="polite"></p>
         <a class="btn btn--line hero__cta" data-book href="#contact" data-i18n="bookNow">Prendre rendez-vous</a>
       </div>
       <div class="hero__bars">
@@ -97,7 +101,23 @@
       </div>
     </section>
 
-    <!-- ===== 3. Gallery ===== -->
+    <!-- ===== 3. The ritual: what an appointment looks like, in order ===== -->
+    <section id="ritual" class="section ritual">
+      <div class="container">
+        <div class="section__head">
+          <h2 class="section__title" data-i18n="ritual.title">Le rituel</h2>
+          <p class="section__intro" data-i18n="ritual.intro"></p>
+        </div>
+        <ol class="ritual__steps">
+          <li class="ritual__step"><span class="ritual__num" aria-hidden="true">1</span><h3 class="ritual__title" data-i18n="ritual.s1.t"></h3><p data-i18n="ritual.s1.d"></p></li>
+          <li class="ritual__step"><span class="ritual__num" aria-hidden="true">2</span><h3 class="ritual__title" data-i18n="ritual.s2.t"></h3><p data-i18n="ritual.s2.d"></p></li>
+          <li class="ritual__step"><span class="ritual__num" aria-hidden="true">3</span><h3 class="ritual__title" data-i18n="ritual.s3.t"></h3><p data-i18n="ritual.s3.d"></p></li>
+          <li class="ritual__step"><span class="ritual__num" aria-hidden="true">4</span><h3 class="ritual__title" data-i18n="ritual.s4.t"></h3><p data-i18n="ritual.s4.d"></p></li>
+        </ol>
+      </div>
+    </section>
+
+    <!-- ===== 4. Gallery ===== -->
     <section id="gallery" class="section gallery">
       <div class="container">
         <div class="section__head">
@@ -108,7 +128,7 @@
       </div>
     </section>
 
-    <!-- ===== 4. About ===== -->
+    <!-- ===== 5. About ===== -->
     <section id="about" class="section about">
       <div class="container about__layout">
         <figure class="about__photo">
@@ -124,7 +144,7 @@
       </div>
     </section>
 
-    <!-- ===== 5. Hours & area ===== -->
+    <!-- ===== 6. Hours & area ===== -->
     <section id="hours" class="section hours">
       <div class="container hours__layout">
         <div class="hours__info">
@@ -143,7 +163,21 @@
       </div>
     </section>
 
-    <!-- ===== 6. Contact ===== -->
+    <!-- ===== 7. FAQ ===== -->
+    <section id="faq" class="section faq">
+      <div class="container faq__layout">
+        <h2 class="section__title" data-i18n="faq.title">Questions fréquentes</h2>
+        <div class="faq__list">
+          <details><summary data-i18n="faq.q1"></summary><p data-i18n="faq.a1"></p></details>
+          <details><summary data-i18n="faq.q2"></summary><p data-i18n="faq.a2"></p></details>
+          <details><summary data-i18n="faq.q3"></summary><p data-i18n="faq.a3"></p></details>
+          <details><summary data-i18n="faq.q4"></summary><p data-i18n="faq.a4"></p></details>
+          <details><summary data-i18n="faq.q5"></summary><p data-i18n="faq.a5"></p></details>
+        </div>
+      </div>
+    </section>
+
+    <!-- ===== 8. Contact ===== -->
     <section id="contact" class="section contact">
       <div class="container contact__layout">
         <div class="contact__intro">
@@ -169,7 +203,7 @@
     </section>
   </main>
 
-  <!-- ===== 7. Footer ===== -->
+  <!-- ===== Footer ===== -->
   <footer class="site-footer">
     <div class="container footer__inner">
       <p class="footer__info">
@@ -199,6 +233,33 @@
     <a class="btn btn--solid btn--block" data-book href="#contact" data-i18n="bookNow">Prendre rendez-vous</a>
   </div>
 
+  <!-- Booking panel: pick a service, then go to Square (or WhatsApp) -->
+  <dialog id="booking" class="sheet" aria-labelledby="booking-title">
+    <div class="sheet__inner">
+      <div class="sheet__head">
+        <h2 id="booking-title" class="sheet__title" data-i18n="booking.title">Prendre rendez-vous</h2>
+        <button type="button" class="sheet__close" data-i18n-aria="lightbox.close" aria-label="Fermer">
+          <svg aria-hidden="true" viewBox="0 0 24 24"><path d="M6 6l12 12M18 6 6 18"/></svg>
+        </button>
+      </div>
+      <fieldset class="sheet__group">
+        <legend class="sheet__legend" data-i18n="booking.service">Service</legend>
+        <div id="booking-services"></div>
+      </fieldset>
+      <fieldset class="sheet__group">
+        <legend class="sheet__legend" data-i18n="booking.where">Où</legend>
+        <div id="booking-where"></div>
+      </fieldset>
+      <div class="sheet__total">
+        <span data-i18n="booking.total">Total</span>
+        <span><strong id="booking-total"></strong> <small data-i18n="booking.tax">Taxes en sus</small></span>
+      </div>
+      <a id="booking-go" class="btn btn--solid btn--block" href="#" target="_blank" rel="noopener" data-i18n="booking.go">Choisir une date et une heure</a>
+      <p id="booking-demo" class="sheet__note" data-i18n="booking.demo" role="status" hidden></p>
+      <a id="booking-wa" class="btn btn--line btn--block" href="#" target="_blank" rel="noopener" data-i18n="booking.whatsapp">Réserver par WhatsApp</a>
+    </div>
+  </dialog>
+
   <!-- Lightbox -->
   <dialog id="lightbox" class="lightbox">
     <div class="lightbox__stage">
@@ -217,6 +278,6 @@
     </button>
   </dialog>
 
-  <script src="script.js?v=4" defer></script>
+  <script src="script.js?v=5" defer></script>
 </body>
 </html>

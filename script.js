@@ -18,14 +18,18 @@ const CONTACT = {
   email:        "bonjour@example.com",
 };
 
-/* Prices in dollars. `plus: true` shows the price as "+15 $" (an add-on). */
+/* Prices in dollars, durations in minutes.
+   `plus: true` marks an add-on: shown as "+15 $", and offered as "At home" in the booking panel. */
 const SERVICES = [
-  { id: "cut",       price: 35 },
-  { id: "cutBeard",  price: 45 },
-  { id: "beard",     price: 20 },
-  { id: "kids",      price: 25 },
+  { id: "cut",       price: 35, minutes: 30 },
+  { id: "cutBeard",  price: 45, minutes: 45 },
+  { id: "beard",     price: 20, minutes: 20 },
+  { id: "kids",      price: 25, minutes: 25 },
   { id: "houseCall", price: 15, plus: true },
 ];
+
+/* Time zone used for "Open today until…" (the shop's, not the visitor's) */
+const TIME_ZONE = "America/Toronto";
 
 /* Opening hours, 24 h clock. `null` = closed. Monday first. */
 const HOURS = [
@@ -120,7 +124,9 @@ const translations = {
     "hero.tagline": "Coupes, dégradés et barbes à Montréal. Au salon ou chez vous, sur rendez-vous.",
 
     "services.title": "Services",
-    "services.intro": "Chaque rendez-vous commence par une consultation. On prend le temps de bien faire les choses.",
+    "services.intro": "Chaque rendez-vous commence par une consultation. Touchez un service pour le réserver.",
+    "services.book": "réserver",
+    "services.min": "{n} min",
     "services.cut.name": "Coupe",
     "services.cut.desc": "Consultation, coupe aux ciseaux ou à la tondeuse, lavage et coiffage.",
     "services.cutBeard.name": "Coupe + barbe",
@@ -136,6 +142,46 @@ const translations = {
 
     "gallery.title": "Galerie",
     "gallery.intro": "Quelques coupes récentes. Touchez une photo pour l'agrandir.",
+
+    "status.open": "Ouvert aujourd'hui jusqu'à {time}",
+    "status.pause": "En pause. De retour {when} à {time}.",
+    "status.today": "aujourd'hui",
+    "status.tomorrow": "demain",
+
+    "ritual.title": "Le rituel",
+    "ritual.intro": "Une visite chez Pause, c'est une demi-heure pour soi. Voici comment ça se passe.",
+    "ritual.s1.t": "On jase",
+    "ritual.s1.d": "Ce que tu aimes, ce qui te dérange, ton style de vie. La coupe part de là.",
+    "ritual.s2.t": "La coupe",
+    "ritual.s2.d": "Ciseaux, tondeuse, dégradé : chaque étape prend le temps qu'il faut.",
+    "ritual.s3.t": "Les finitions",
+    "ritual.s3.d": "Contours au rasoir, serviette chaude et barbe taillée au millimètre.",
+    "ritual.s4.t": "Le coiffage",
+    "ritual.s4.d": "Le bon produit et deux conseils pour que la coupe tienne jusqu'à la prochaine fois.",
+
+    "faq.title": "Questions fréquentes",
+    "faq.q1": "Faut-il prendre rendez-vous?",
+    "faq.a1": "Oui, c'est sur rendez-vous seulement. Réserve en ligne en quelques secondes, ou écris-moi sur WhatsApp.",
+    "faq.q2": "Comment fonctionne le service à domicile?",
+    "faq.a2": "Je me déplace avec tout mon équipement partout dans {area}. Des frais de déplacement de 15 $ s'ajoutent au service. Prévois simplement une chaise et un coin bien éclairé.",
+    "faq.q3": "Quels modes de paiement acceptez-vous?",
+    "faq.a3": "Carte de crédit, Interac et comptant.",
+    "faq.q4": "Et si je dois annuler?",
+    "faq.a4": "Pas de souci : avertis-moi au moins 24 heures à l'avance par texto ou WhatsApp, et on trouve un autre moment.",
+    "faq.q5": "Coupez-vous les cheveux des enfants?",
+    "faq.a5": "Oui, pour les 12 ans et moins. Patience et bonne humeur incluses.",
+
+    "booking.title": "Prendre rendez-vous",
+    "booking.service": "Service",
+    "booking.where": "Où",
+    "booking.salon": "Au salon",
+    "booking.home": "À domicile",
+    "booking.total": "Total",
+    "booking.tax": "Taxes en sus",
+    "booking.go": "Choisir une date et une heure",
+    "booking.whatsapp": "Réserver par WhatsApp",
+    "booking.demo": "Démo : ce bouton ouvrira la page de réservation Square dès que le lien sera prêt.",
+    "booking.waText": "Bonjour {barber}! J'aimerais prendre rendez-vous : {service}, {where}. Quelles sont tes disponibilités?",
     "gallery.open": "Agrandir la photo",
     "lightbox.close": "Fermer",
     "lightbox.prev": "Photo précédente",
@@ -188,7 +234,9 @@ const translations = {
     "hero.tagline": "Cuts, fades and beards in Montreal. In the chair or at your place, by appointment.",
 
     "services.title": "Services",
-    "services.intro": "Every service starts with a real consultation. We take the time to get it right.",
+    "services.intro": "Every appointment starts with a consultation. Tap a service to book it.",
+    "services.book": "book",
+    "services.min": "{n} min",
     "services.cut.name": "Haircut",
     "services.cut.desc": "Consultation, scissor or clipper cut, wash and style.",
     "services.cutBeard.name": "Haircut + beard",
@@ -204,6 +252,46 @@ const translations = {
 
     "gallery.title": "Gallery",
     "gallery.intro": "A few recent cuts. Tap a photo to see it larger.",
+
+    "status.open": "Open today until {time}",
+    "status.pause": "On pause. Back {when} at {time}.",
+    "status.today": "today",
+    "status.tomorrow": "tomorrow",
+
+    "ritual.title": "The ritual",
+    "ritual.intro": "A visit to Pause is half an hour for yourself. Here's how it goes.",
+    "ritual.s1.t": "We talk",
+    "ritual.s1.d": "What you like, what bugs you, how you live. The cut starts there.",
+    "ritual.s2.t": "The cut",
+    "ritual.s2.d": "Scissors, clippers, fade: every step gets the time it needs.",
+    "ritual.s3.t": "The details",
+    "ritual.s3.d": "Razor lines, a hot towel and a beard trimmed to the millimetre.",
+    "ritual.s4.t": "The style",
+    "ritual.s4.d": "The right product and two tips so the cut holds until next time.",
+
+    "faq.title": "Questions",
+    "faq.q1": "Do I need an appointment?",
+    "faq.a1": "Yes, it's by appointment only. Book online in a few seconds, or message me on WhatsApp.",
+    "faq.q2": "How do house calls work?",
+    "faq.a2": "I bring all my equipment anywhere in {area}. A $15 travel fee is added to the service. Just have a chair and a well-lit spot ready.",
+    "faq.q3": "How can I pay?",
+    "faq.a3": "Credit card, Interac and cash.",
+    "faq.q4": "What if I need to cancel?",
+    "faq.a4": "No problem: let me know at least 24 hours ahead by text or WhatsApp, and we'll find another time.",
+    "faq.q5": "Do you cut kids' hair?",
+    "faq.a5": "Yes, 12 and under. Patience and good vibes included.",
+
+    "booking.title": "Book an appointment",
+    "booking.service": "Service",
+    "booking.where": "Where",
+    "booking.salon": "In the shop",
+    "booking.home": "At your place",
+    "booking.total": "Total",
+    "booking.tax": "Plus tax",
+    "booking.go": "Pick a date and time",
+    "booking.whatsapp": "Book on WhatsApp",
+    "booking.demo": "Demo: this button will open the Square booking page once the link is ready.",
+    "booking.waText": "Hi {barber}! I'd like to book: {service}, {where}. When are you available?",
     "gallery.open": "Enlarge photo",
     "lightbox.close": "Close",
     "lightbox.prev": "Previous photo",
@@ -259,9 +347,10 @@ function saveLang(lang) {
   try { localStorage.setItem(STORAGE_KEY, lang); } catch (e) { /* ignore */ }
 }
 
-function t(key) {
+function t(key, vars = {}) {
   const str = (translations[currentLang] && translations[currentLang][key]) ?? translations[DEFAULT_LANG][key] ?? key;
-  return str.replace(/\{name\}/g, SHOP_NAME).replace(/\{area\}/g, AREA).replace(/\{barber\}/g, BARBER_NAME);
+  const all = { name: SHOP_NAME, area: AREA, barber: BARBER_NAME, ...vars };
+  return str.replace(/\{(\w+)\}/g, (m, k) => (k in all ? all[k] : m));
 }
 
 /* Unsplash helper: request a resized, compressed version */
@@ -288,15 +377,52 @@ function formatTime(hhmm) {
   return m ? `${h12}:${String(m).padStart(2, "0")} ${suffix}` : `${h12} ${suffix}`;
 }
 
+/* Current weekday (0 = Monday) and minutes since midnight, in the shop's time zone */
+function shopNow() {
+  const parts = Object.fromEntries(new Intl.DateTimeFormat("en-US", {
+    timeZone: TIME_ZONE, weekday: "short", hour: "numeric", minute: "numeric", hourCycle: "h23",
+  }).formatToParts(new Date()).map(p => [p.type, p.value]));
+  const day = ["Mon", "Tue", "Wed", "Thu", "Fri", "Sat", "Sun"].indexOf(parts.weekday);
+  return { day, minutes: (Number(parts.hour) % 24) * 60 + Number(parts.minute) };
+}
+const toMinutes = hhmm => { const [h, m] = hhmm.split(":").map(Number); return h * 60 + m; };
+
+/* "Open today until 7 PM" or "On pause. Back tomorrow at 10 AM." */
+function renderStatus() {
+  const el = document.getElementById("open-status");
+  if (!el) return;
+  const { day, minutes } = shopNow();
+  const today = HOURS[day];
+  let open = false, text = "";
+  if (today.open && minutes >= toMinutes(today.open) && minutes < toMinutes(today.close)) {
+    open = true;
+    text = t("status.open", { time: formatTime(today.close) });
+  } else {
+    for (let k = 0; k < 8; k++) {
+      const h = HOURS[(day + k) % 7];
+      if (!h.open || (k === 0 && minutes >= toMinutes(h.open))) continue;
+      const when = k === 0 ? t("status.today") : k === 1 ? t("status.tomorrow")
+        : (currentLang === "fr" ? t(`day.${h.day}`).toLowerCase() : t(`day.${h.day}`));
+      text = t("status.pause", { when, time: formatTime(h.open) });
+      break;
+    }
+  }
+  el.classList.toggle("is-open", open);
+  el.innerHTML = `<span class="${open ? "open-dot" : "pause-mark"}" aria-hidden="true"></span>${text}`;
+}
+
 /* ---------- Rendering ---------- */
 
 function renderServices() {
   const list = document.getElementById("service-list");
   list.innerHTML = SERVICES.map(s => `
     <li class="service">
-      <h3 class="service__name">${t(`services.${s.id}.name`)}</h3>
+      <h3 class="service__name">
+        <button type="button" class="service__btn" data-book-service="${s.id}">${t(`services.${s.id}.name`)}<span class="visually-hidden">, ${t("services.book")}</span></button>
+      </h3>
       <span class="service__price">${formatPrice(s.price, s.plus)}</span>
       <p class="service__desc">${t(`services.${s.id}.desc`)}</p>
+      ${s.minutes ? `<span class="service__time">${t("services.min", { n: s.minutes })}</span>` : ""}
     </li>`).join("");
 }
 
@@ -314,7 +440,7 @@ function renderGallery() {
 
 function renderHours() {
   const body = document.getElementById("hours-body");
-  const todayIdx = (new Date().getDay() + 6) % 7; // JS: 0 = Sunday → Monday-first index
+  const todayIdx = shopNow().day;
   body.innerHTML = HOURS.map((h, i) => {
     const isToday = i === todayIdx;
     const value = h.open ? `${formatTime(h.open)} – ${formatTime(h.close)}` : t("hours.closed");
@@ -383,6 +509,8 @@ function applyLanguage(lang) {
   renderServices();
   renderGallery();
   renderHours();
+  renderStatus();
+  renderBooking();
 }
 
 /* ---------- Header, menu, sticky book bar ---------- */
@@ -486,6 +614,112 @@ function setupLightbox() {
   });
 }
 
+/* ---------- Booking panel ---------- */
+
+const booking = { service: "cut", home: false };
+const BOOKABLE = SERVICES.filter(s => !s.plus);
+const HOME_FEE = (SERVICES.find(s => s.plus) || { price: 0 }).price;
+
+function renderBooking() {
+  const list = document.getElementById("booking-services");
+  if (!list) return;
+  list.innerHTML = BOOKABLE.map(s => `
+    <label class="option">
+      <input type="radio" name="service" value="${s.id}"${s.id === booking.service ? " checked" : ""}>
+      <span class="option__name">${t(`services.${s.id}.name`)}</span>
+      <span class="option__meta">${s.minutes ? t("services.min", { n: s.minutes }) : ""}</span>
+      <span class="option__price">${formatPrice(s.price)}</span>
+    </label>`).join("");
+  document.getElementById("booking-where").innerHTML = `
+    <label class="option">
+      <input type="radio" name="where" value="salon"${booking.home ? "" : " checked"}>
+      <span class="option__name">${t("booking.salon")}</span>
+    </label>
+    <label class="option">
+      <input type="radio" name="where" value="home"${booking.home ? " checked" : ""}>
+      <span class="option__name">${t("booking.home")}</span>
+      <span class="option__price">${formatPrice(HOME_FEE, true)}</span>
+    </label>`;
+  updateBooking();
+}
+
+function updateBooking() {
+  const svc = BOOKABLE.find(s => s.id === booking.service) || BOOKABLE[0];
+  document.getElementById("booking-total").textContent = formatPrice(svc.price + (booking.home ? HOME_FEE : 0));
+  const msg = t("booking.waText", {
+    service: t(`services.${svc.id}.name`).toLowerCase(),
+    where: (booking.home ? t("booking.home") : t("booking.salon")).toLowerCase(),
+  });
+  document.getElementById("booking-wa").href = `${CONTACT.whatsapp}?text=${encodeURIComponent(msg)}`;
+}
+
+function setupBooking() {
+  const dialog = document.getElementById("booking");
+  const go = document.getElementById("booking-go");
+  const demoNote = document.getElementById("booking-demo");
+  const isPlaceholder = BOOKING_URL.includes("PLACEHOLDER");
+  go.href = BOOKING_URL;
+  let lastFocus = null;
+
+  const open = (serviceId) => {
+    if (serviceId === "houseCall") booking.home = true;
+    else if (serviceId) booking.service = serviceId;
+    renderBooking();
+    demoNote.hidden = true;
+    lastFocus = document.activeElement;
+    dialog.showModal();
+    document.body.classList.add("lightbox-open");
+  };
+  dialog.addEventListener("close", () => {
+    document.body.classList.remove("lightbox-open");
+    if (lastFocus) lastFocus.focus();
+  });
+
+  document.addEventListener("click", e => {
+    const trigger = e.target.closest("[data-book], [data-book-service]");
+    if (!trigger || typeof dialog.showModal !== "function") return; // no <dialog> support: links go straight to BOOKING_URL
+    e.preventDefault();
+    open(trigger.dataset.bookService);
+  });
+  dialog.addEventListener("change", e => {
+    if (e.target.name === "service") booking.service = e.target.value;
+    if (e.target.name === "where") booking.home = e.target.value === "home";
+    updateBooking();
+  });
+  dialog.querySelector(".sheet__close").addEventListener("click", () => dialog.close());
+  dialog.addEventListener("click", e => { if (e.target === dialog) dialog.close(); });
+  go.addEventListener("click", e => {
+    if (isPlaceholder) { e.preventDefault(); demoNote.hidden = false; }
+  });
+}
+
+/* ---------- Google business info (schema.org) ---------- */
+
+function injectSchema() {
+  const days = { mon: "Monday", tue: "Tuesday", wed: "Wednesday", thu: "Thursday", fri: "Friday", sat: "Saturday", sun: "Sunday" };
+  const data = {
+    "@context": "https://schema.org",
+    "@type": "BarberShop",
+    name: SHOP_NAME,
+    url: location.href.split("#")[0],
+    image: new URL("images/og.png", location.href).href,
+    logo: new URL("images/logo.png", location.href).href,
+    telephone: CONTACT.phoneLink,
+    email: CONTACT.email,
+    priceRange: "$$",
+    areaServed: AREA,
+    address: { "@type": "PostalAddress", addressLocality: "Montréal", addressRegion: "QC", addressCountry: "CA" },
+    sameAs: [CONTACT.instagram],
+    openingHoursSpecification: HOURS.filter(h => h.open).map(h => ({
+      "@type": "OpeningHoursSpecification", dayOfWeek: days[h.day], opens: h.open, closes: h.close,
+    })),
+  };
+  const el = document.createElement("script");
+  el.type = "application/ld+json";
+  el.textContent = JSON.stringify(data);
+  document.head.appendChild(el);
+}
+
 /* ---------- Init ---------- */
 
 document.getElementById("year").textContent = new Date().getFullYear();
@@ -493,3 +727,6 @@ applyLinks();
 applyLanguage(loadLang());
 setupHeader();
 setupLightbox();
+setupBooking();
+injectSchema();
+setInterval(renderStatus, 60 * 1000);
