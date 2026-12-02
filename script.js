@@ -152,6 +152,7 @@ const translations = {
 
     "hero.tagline": "Coupes, dégradés et barbes à Montréal. Au salon ou chez toi, sur rendez-vous.",
     "hero.pause": "Mettre les vidéos en pause",
+    "hero.menu": "Services et prix",
     "hero.play": "Relancer les vidéos",
 
     "services.title": "Services",
@@ -251,6 +252,7 @@ const translations = {
 
     "hero.tagline": "Cuts, fades and beards in Montreal. In the shop or at your place, by appointment.",
     "hero.pause": "Pause the videos",
+    "hero.menu": "Services and prices",
     "hero.play": "Play the videos",
 
     "services.title": "Services",
@@ -421,6 +423,14 @@ function renderStatus() {
 /* ---------- Rendering ---------- */
 
 function renderServices() {
+  // Three main services and their prices at the top of the page (computers); each one opens booking
+  const heroMenu = document.getElementById("hero-menu");
+  if (heroMenu) heroMenu.innerHTML = SERVICES.filter(s => !s.plus).slice(0, 3).map(s => `
+    <li><button type="button" class="hero__item" data-book-service="${s.id}">
+      <span class="hero__item-name">${t(`services.${s.id}.name`)}</span>
+      <span class="hero__item-price">${formatPrice(s.price)}</span>
+    </button></li>`).join("");
+
   const list = document.getElementById("service-list");
   list.innerHTML = SERVICES.map(s => `
     <li class="service" data-service="${s.id}">
