@@ -214,16 +214,16 @@ button { font: inherit; color: inherit; }
     align-items: center; gap: 4vw;
     padding-bottom: 2rem;
   }
-  /* The left column is exactly as tall as the videos: logo on their top edge, booking on their bottom edge */
-  .hero { align-items: stretch; align-content: center; }
+  /* Logo, tagline, status and button as one block, centred against the two videos */
+  .hero { align-items: center; align-content: center; }
   .hero__brand { display: flex; flex-direction: column; align-items: flex-start; text-align: left; }
-  .hero__logo { width: clamp(320px, 33vw, 520px); margin-top: -.4%; }
-  .hero__tagline { max-width: 26ch; margin: 2.25rem 0 0; font-size: clamp(1.25rem, 1.6vw, 1.5rem); line-height: 1.45; }
-  .hero__foot { width: 100%; margin-top: auto; }
+  .hero__logo { width: min(100%, 600px); }
+  .hero__tagline { max-width: 30ch; margin: clamp(2rem, 3.5vw, 3rem) 0 0; font-size: clamp(1.25rem, 1.7vw, 1.625rem); line-height: 1.45; }
+  .hero__foot { margin-top: clamp(2rem, 3.5vw, 3rem); }
 
-  .hero__action { display: flex; justify-content: space-between; align-items: center; gap: 1.25rem; }
-  .hero__status { margin: 0; font-size: .875rem; }
-  .hero__cta { flex: none; white-space: nowrap; padding-inline: 1.25rem; }
+  .hero__action { display: grid; justify-items: start; gap: 1.75rem; }
+  .hero__status { margin: 0; }
+  .hero__cta { white-space: nowrap; }
   .hero__bars { gap: 12px; }
   .hero__bar { height: calc(100svh - var(--header-h) - 3.5rem); min-height: 560px; max-height: 900px; }
 }
