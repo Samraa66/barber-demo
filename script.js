@@ -149,7 +149,8 @@ const translations = {
     "book": "Réserver",
     "bookNow": "Prendre rendez-vous",
 
-    "hero.tagline": "Coupes, dégradés et barbes à Montréal. Au salon ou chez toi, sur rendez-vous.",
+    "hero.headline": "Coupes, dégradés et barbes à Montréal.",
+    "hero.sub": "Au salon ou chez toi, sur rendez-vous.",
     "hero.pause": "Mettre les vidéos en pause",
     "hero.play": "Relancer les vidéos",
 
@@ -247,7 +248,8 @@ const translations = {
     "book": "Book",
     "bookNow": "Book an appointment",
 
-    "hero.tagline": "Cuts, fades and beards in Montreal. In the shop or at your place, by appointment.",
+    "hero.headline": "Cuts, fades and beards in Montreal.",
+    "hero.sub": "In the shop or at your place, by appointment.",
     "hero.pause": "Pause the videos",
     "hero.play": "Play the videos",
 

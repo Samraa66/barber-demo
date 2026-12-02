@@ -25,7 +25,8 @@ To add a service, add a line to `SERVICES` with a new `id`, then add `services.<
 
 ## Logo
 - `images/logo.svg` is the logo traced to vector from the client's image, so it stays sharp at any size. It's used in the header and, full width, at the bottom of the page.
-- The big logo at the top of the page is the same drawing written straight into `index.html`, so its razor blade (`logo-svg__blade`) can swing open when the page loads. If the logo ever changes, replace that `<svg>` too.
+- The header logo and the big phone logo at the top of the page are the same drawing written straight into `index.html`, so the razor blade (`logo-svg__blade`) can swing open when the page loads (in the header on computers, in the big logo on phones). If the logo ever changes, replace both `<svg>`s too.
+- The big sentence at the top on computers is `hero.headline`, with `hero.sub` under it.
 - `images/logo.png` is kept for Google (schema.org) and the link preview.
 - If the client has the original logo file (SVG or a large PNG), swap it in: it'll be cleaner than the trace.
 
