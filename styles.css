@@ -192,8 +192,6 @@ button { font: inherit; color: inherit; }
 }
 .hero__status.is-open { color: var(--ink); }
 
-/* Services strip: computers only */
-.hero__menu { display: none; }
 .hero__action { display: grid; justify-items: center; }
 .open-dot { width: 7px; height: 7px; border-radius: 50%; background: var(--ink); }
 @media (prefers-reduced-motion: no-preference) {
@@ -223,25 +221,7 @@ button { font: inherit; color: inherit; }
   .hero__tagline { max-width: 26ch; margin: 2.25rem 0 0; font-size: clamp(1.25rem, 1.6vw, 1.5rem); line-height: 1.45; }
   .hero__foot { width: 100%; margin-top: auto; }
 
-  .hero__menu {
-    display: grid; grid-template-columns: repeat(3, minmax(0, 1fr));
-    border-top: 1px solid var(--ink); border-bottom: 1px solid var(--rule);
-  }
-  .hero__menu li + li { border-left: 1px solid var(--rule); }
-  .hero__item {
-    all: unset; box-sizing: border-box; cursor: pointer;
-    display: grid; grid-template-rows: 1fr auto; gap: .6rem; width: 100%; height: 100%;
-    padding: 1.1rem 1rem 1.2rem;
-    transition: background-color .25s var(--ease);
-  }
-  .hero__menu li:first-child .hero__item { padding-left: 0; }
-  .hero__item:hover { background: var(--mist); }
-  .hero__menu li:first-child .hero__item:hover { padding-left: 1rem; }
-  .hero__item:focus-visible { outline: 2px solid var(--ink); outline-offset: -2px; }
-  .hero__item-name { font-size: .875rem; color: var(--graphite); }
-  .hero__item-price { font-size: clamp(1.5rem, 2vw, 1.875rem); font-weight: 300; line-height: 1; font-variant-numeric: tabular-nums; }
-
-  .hero__action { display: flex; justify-content: space-between; align-items: center; gap: 1.25rem; margin-top: 1.5rem; }
+  .hero__action { display: flex; justify-content: space-between; align-items: center; gap: 1.25rem; }
   .hero__status { margin: 0; font-size: .875rem; }
   .hero__cta { flex: none; white-space: nowrap; padding-inline: 1.25rem; }
   .hero__bars { gap: 12px; }
