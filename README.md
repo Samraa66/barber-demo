@@ -1,4 +1,4 @@
-# [SHOP NAME] — barbershop demo site
+# Pause Barbier — barbershop demo site
 
 A one-page bilingual (FR/EN) static site: `index.html`, `styles.css` and `script.js`.
 There's no build step and no framework. Open `index.html` in a browser to view it.
@@ -7,7 +7,7 @@ Nearly every setting is at the **top of `script.js`**.
 
 ## Change the shop name
 1. In `script.js`, set `SHOP_NAME` (and `BARBER_NAME`, `AREA`).
-2. In `index.html`, find and replace `[SHOP NAME]` in the `<head>` (title, description, Open Graph tags).
+2. In `index.html`, find and replace `Pause Barbier` in the `<head>` (title, description, Open Graph tags).
    Search engines and link previews don't run JavaScript, so those tags have to be edited by hand.
    The visible name on the page comes from `SHOP_NAME`.
 
@@ -22,11 +22,16 @@ To add a service, add a line to `SERVICES` with a new `id`, then add `services.<
 - `MAP_QUERY` is the general area shown on the map. Don't put a street address here.
 - `CONTACT` holds the phone number (display text and `tel:` number), Instagram, WhatsApp (`https://wa.me/1514…`, digits only) and email.
 
+## Logo
+The logo is `images/logo.png` (dark on transparent, used in the header, the top of the page and the footer).
+It was cut from a WhatsApp image, so it's only 529 px wide: ask the client for the original file (SVG or a large PNG) and drop it in with the same name.
+
 ## Change photos
-All image URLs are in `IMAGES` in `script.js` (hero, about, 8 gallery photos), each with French and English alt text.
+All image URLs are in `IMAGES` in `script.js`: `heroA` and `heroB` (the two tall photos at the top, which echo the two bars of the logo), `services`, `about` and 8 gallery photos, each with French and English alt text.
 - Unsplash links are resized automatically.
 - For the client's own photos, put them in an `images/` folder and use paths like `"images/cut-1.jpg"`.
-- Optional: `position: "35% center"` on the about photo chooses which part stays visible when it's cropped.
+- Optional: `position: "35% center"` chooses which part of a photo stays visible when it's cropped.
+- All photos get the same light desaturation (`--photo-filter` in `styles.css`) so they look like one set.
 - Also update the `og:image` link in `index.html`. It's the preview image when the link is shared.
 
 ## Change the booking link
@@ -39,8 +44,8 @@ All text is in the `translations` object in `script.js`, with `fr` and `en` side
 French is the default. The visitor's choice is remembered in `localStorage`.
 
 ## Colours & fonts
-These are the CSS variables at the top of `styles.css`: `--bg` (white background), `--text`, `--brass` (gold accent), etc. The hero photo has a white wash over it (`.hero__shade`) so the dark text stays readable; if you swap the hero photo, a bright image works best.
-Fonts are Fraunces (headings), Barlow (text) and Barlow Condensed (labels), loaded from Google Fonts in `index.html`.
+The palette is black-and-white, taken from the logo: CSS variables at the top of `styles.css` (`--paper` white, `--mist` light grey sections, `--ink` text, `--graphite` secondary text, `--rule` hairlines).
+One font, Jost (a geometric sans close to the logo's lettering), loaded from Google Fonts in `index.html`.
 
 ## Deploy to Netlify
 **Easiest: drag and drop**

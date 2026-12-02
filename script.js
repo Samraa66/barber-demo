@@ -2,7 +2,7 @@
    SITE SETTINGS — edit these first
    ========================================================================= */
 
-const SHOP_NAME   = "[SHOP NAME]";
+const SHOP_NAME   = "Pause Barbier";
 const BARBER_NAME = "Zakaria";
 const AREA        = "[AREA]";                          // e.g. "le Plateau et Rosemont"
 const MAP_QUERY   = "Plateau-Mont-Royal, Montréal, QC"; // general area only, never a street address
@@ -44,30 +44,37 @@ const HOURS = [
    ========================================================================= */
 
 const IMAGES = {
-  hero: {
+  /* The two tall photos at the top of the page (the logo's "pause" bars). Bright photos work best. */
+  heroA: {
     src: "https://images.unsplash.com/photo-1593702275687-f8b402bf1fb5",
-    alt: { fr: "Barbier qui termine un dégradé net à la tondeuse dans un salon lumineux",
-           en: "Barber finishing a clean fade with clippers in a bright shop" },
+    alt: { fr: "Barbier qui termine un dégradé net à la tondeuse",
+           en: "Barber finishing a clean fade with clippers" },
+    position: "62% center",  // optional: which part of the photo to keep when cropped
+  },
+  heroB: {
+    src: "https://images.unsplash.com/photo-1534297635766-a262cdcb8ee4",
+    alt: { fr: "Barbier à lunettes qui coupe à la tondeuse",
+           en: "Barber in glasses cutting with clippers" },
+    position: "62% center",
+  },
+  services: {
+    src: "https://images.unsplash.com/photo-1654097801176-cb1795fd0c5e",
+    alt: { fr: "Dégradé à la tondeuse vu de dos, sous un éclairage annulaire",
+           en: "Clipper fade seen from behind, under a ring light" },
   },
   about: {
     src: "https://images.unsplash.com/photo-1581803118522-7b72a50f7e9f",
     alt: { fr: "Portrait du barbier, souriant, cheveux attachés et barbe fournie",
            en: "Portrait of the barber smiling, hair tied back and full beard" },
-    position: "35% center",  // optional: which part of the photo to keep when cropped
+    position: "35% center",
   },
   gallery: [
-    { src: "https://images.unsplash.com/photo-1585747860715-2ba37e788b70",
-      alt: { fr: "Intérieur d'un salon de barbier avec chaises en cuir et murs de brique",
-             en: "Barbershop interior with leather chairs and brick walls" } },
-    { src: "https://images.unsplash.com/photo-1654097801176-cb1795fd0c5e",
-      alt: { fr: "Dégradé à la tondeuse vu de dos, sous un éclairage annulaire",
-             en: "Clipper fade seen from behind, under a ring light" } },
+    { src: "https://images.unsplash.com/photo-1605497788044-5a32c7078486",
+      alt: { fr: "Client souriant pendant le séchage de sa coupe",
+             en: "Smiling client while his cut is blow-dried" } },
     { src: "https://images.unsplash.com/photo-1517832606299-7ae9b720a186",
       alt: { fr: "Taille de barbe aux ciseaux, en noir et blanc",
              en: "Beard being trimmed with scissors, in black and white" } },
-    { src: "https://images.unsplash.com/photo-1621605815971-fbc98d665033",
-      alt: { fr: "Tondeuses, ciseaux, peigne et produits de coiffage sur une table",
-             en: "Clippers, scissors, comb and styling products laid out on a table" } },
     { src: "https://images.unsplash.com/photo-1567894340315-735d7c361db0",
       alt: { fr: "Barbier qui façonne une coupe sur cheveux bouclés",
              en: "Barber shaping a cut on curly hair" } },
@@ -77,9 +84,15 @@ const IMAGES = {
     { src: "https://images.unsplash.com/photo-1532710093739-9470acff878f",
       alt: { fr: "Application de mousse à raser au blaireau sur une barbe",
              en: "Shaving cream being brushed onto a beard" } },
-    { src: "https://images.unsplash.com/photo-1512690459411-b9245aed614b",
-      alt: { fr: "Fauteuil de barbier classique en cuir brun",
-             en: "Classic brown leather barber chair" } },
+    { src: "https://images.unsplash.com/photo-1622286342621-4bd786c2447c",
+      alt: { fr: "Coupe texturée coiffée à la main, vue de dos",
+             en: "Textured cut being styled by hand, seen from behind" } },
+    { src: "https://images.unsplash.com/photo-1599351431202-1e0f0137899a",
+      alt: { fr: "Contour au rasoir près de l'oreille",
+             en: "Razor lineup near the ear" } },
+    { src: "https://images.unsplash.com/photo-1621605815971-fbc98d665033",
+      alt: { fr: "Tondeuses, ciseaux, peigne et produits de coiffage sur une table",
+             en: "Clippers, scissors, comb and styling products laid out on a table" } },
   ],
 };
 
@@ -102,16 +115,12 @@ const translations = {
     "nav.close": "Fermer le menu",
     "lang.label": "Choisir la langue",
     "book": "Réserver",
-    "bookNow": "Réserver maintenant",
+    "bookNow": "Prendre rendez-vous",
 
-    "hero.eyebrow": "Barbier · Montréal",
-    "hero.tagline": "Des coupes nettes, des barbes soignées. Au salon ou directement chez vous.",
-    "hero.secondary": "Voir les services",
-    "hero.scroll": "Défiler",
+    "hero.tagline": "Coupes, dégradés et barbes à Montréal. Au salon ou chez vous, sur rendez-vous.",
 
-    "services.eyebrow": "Le menu",
-    "services.title": "Services et tarifs",
-    "services.intro": "Chaque service commence par une vraie consultation. On prend le temps de bien faire les choses.",
+    "services.title": "Services",
+    "services.intro": "Chaque rendez-vous commence par une consultation. On prend le temps de bien faire les choses.",
     "services.cut.name": "Coupe",
     "services.cut.desc": "Consultation, coupe aux ciseaux ou à la tondeuse, lavage et coiffage.",
     "services.cutBeard.name": "Coupe + barbe",
@@ -125,7 +134,6 @@ const translations = {
     "services.houseCall.badge": "À domicile",
     "services.note": "Taxes en sus. Carte, Interac et comptant acceptés.",
 
-    "gallery.eyebrow": "Le travail",
     "gallery.title": "Galerie",
     "gallery.intro": "Quelques coupes récentes. Touchez une photo pour l'agrandir.",
     "gallery.open": "Agrandir la photo",
@@ -133,14 +141,11 @@ const translations = {
     "lightbox.prev": "Photo précédente",
     "lightbox.next": "Photo suivante",
 
-    "about.eyebrow": "À propos",
-    "about.title": "Derrière la chaise",
+    "about.title": "Prendre une pause",
     "about.p1": "Moi, c'est {barber}. Je coupe des cheveux par passion, avec le souci du détail et un faible pour les dégradés bien nets et les barbes soignées.",
-    "about.p2": "Mon approche est simple : on jase, je t'écoute, puis je fais une coupe qui te ressemble et qui tient la route jusqu'à ta prochaine visite. Pas de presse, pas de chichi.",
-    "about.quote": "« Une bonne coupe, ça change la semaine au complet. »",
-    "about.sign": "— {barber}",
+    "about.p2": "Le nom dit tout : ici, on prend le temps. On jase, je t'écoute, puis je fais une coupe qui te ressemble et qui tient la route jusqu'à ta prochaine visite. Pas de presse.",
+    "about.sign": "{barber}, barbier",
 
-    "hours.eyebrow": "Quand et où",
     "hours.title": "Heures et secteur",
     "hours.caption": "Heures d'ouverture",
     "hours.closed": "Fermé",
@@ -152,7 +157,6 @@ const translations = {
     "day.mon": "Lundi", "day.tue": "Mardi", "day.wed": "Mercredi", "day.thu": "Jeudi",
     "day.fri": "Vendredi", "day.sat": "Samedi", "day.sun": "Dimanche",
 
-    "contact.eyebrow": "Contact",
     "contact.title": "Une question? Écris-moi.",
     "contact.intro": "Le plus rapide, c'est de réserver en ligne. Pour le reste, je réponds à tout.",
     "contact.phone": "Téléphone",
@@ -179,15 +183,11 @@ const translations = {
     "nav.close": "Close menu",
     "lang.label": "Choose language",
     "book": "Book",
-    "bookNow": "Book now",
+    "bookNow": "Book an appointment",
 
-    "hero.eyebrow": "Barber · Montreal",
-    "hero.tagline": "Sharp cuts, clean beards. In the chair or right at your door.",
-    "hero.secondary": "See services",
-    "hero.scroll": "Scroll",
+    "hero.tagline": "Cuts, fades and beards in Montreal. In the chair or at your place, by appointment.",
 
-    "services.eyebrow": "The menu",
-    "services.title": "Services & prices",
+    "services.title": "Services",
     "services.intro": "Every service starts with a real consultation. We take the time to get it right.",
     "services.cut.name": "Haircut",
     "services.cut.desc": "Consultation, scissor or clipper cut, wash and style.",
@@ -202,7 +202,6 @@ const translations = {
     "services.houseCall.badge": "At home",
     "services.note": "Plus tax. Card, Interac and cash accepted.",
 
-    "gallery.eyebrow": "The work",
     "gallery.title": "Gallery",
     "gallery.intro": "A few recent cuts. Tap a photo to see it larger.",
     "gallery.open": "Enlarge photo",
@@ -210,14 +209,11 @@ const translations = {
     "lightbox.prev": "Previous photo",
     "lightbox.next": "Next photo",
 
-    "about.eyebrow": "About",
-    "about.title": "Behind the chair",
+    "about.title": "Take a pause",
     "about.p1": "I'm {barber}. I cut hair out of passion, with an eye for detail and a soft spot for clean fades and well-kept beards.",
-    "about.p2": "My approach is simple: we talk, I listen, then I give you a cut that suits you and still looks good by your next visit. No rush, no fuss.",
-    "about.quote": "“A good haircut changes your whole week.”",
-    "about.sign": "— {barber}",
+    "about.p2": "The name says it all: here, we take our time. We talk, I listen, then I give you a cut that suits you and still looks good by your next visit. No rush.",
+    "about.sign": "{barber}, barber",
 
-    "hours.eyebrow": "When & where",
     "hours.title": "Hours & area",
     "hours.caption": "Opening hours",
     "hours.closed": "Closed",
@@ -229,7 +225,6 @@ const translations = {
     "day.mon": "Monday", "day.tue": "Tuesday", "day.wed": "Wednesday", "day.thu": "Thursday",
     "day.fri": "Friday", "day.sat": "Saturday", "day.sun": "Sunday",
 
-    "contact.eyebrow": "Contact",
     "contact.title": "Questions? Get in touch.",
     "contact.intro": "Booking online is fastest. For anything else, I answer every message.",
     "contact.phone": "Phone",
@@ -298,12 +293,9 @@ function formatTime(hhmm) {
 function renderServices() {
   const list = document.getElementById("service-list");
   list.innerHTML = SERVICES.map(s => `
-    <li class="service${s.plus ? " service--accent" : ""} reveal">
-      <div class="service__row">
-        <h3 class="service__name">${t(`services.${s.id}.name`)}${s.plus ? ` <span class="badge">${t("services.houseCall.badge")}</span>` : ""}</h3>
-        <span class="service__dots" aria-hidden="true"></span>
-        <span class="service__price">${formatPrice(s.price, s.plus)}</span>
-      </div>
+    <li class="service">
+      <h3 class="service__name">${t(`services.${s.id}.name`)}</h3>
+      <span class="service__price">${formatPrice(s.price, s.plus)}</span>
       <p class="service__desc">${t(`services.${s.id}.desc`)}</p>
     </li>`).join("");
 }
@@ -311,10 +303,10 @@ function renderServices() {
 function renderGallery() {
   const grid = document.getElementById("gallery-grid");
   grid.innerHTML = IMAGES.gallery.map((img, i) => `
-    <li class="gallery__item reveal" style="--d:${(i % 4) * 60}ms">
+    <li class="gallery__item">
       <button type="button" class="gallery__btn" data-index="${i}" aria-label="${t("gallery.open")} ${i + 1}: ${img.alt[currentLang]}">
         <img src="${imgUrl(img.src, 600)}" srcset="${srcset(img.src, [400, 600, 900])}"
-             sizes="(min-width: 900px) 25vw, 50vw" alt="${img.alt[currentLang]}"
+             sizes="${i === 0 || i === 7 ? "(min-width: 900px) 50vw, 100vw" : "(min-width: 900px) 25vw, 50vw"}" alt="${img.alt[currentLang]}"
              loading="lazy" decoding="async" width="600" height="750">
       </button>
     </li>`).join("");
@@ -327,23 +319,24 @@ function renderHours() {
     const isToday = i === todayIdx;
     const value = h.open ? `${formatTime(h.open)} – ${formatTime(h.close)}` : t("hours.closed");
     return `<tr${isToday ? ' class="is-today"' : ""}>
-      <th scope="row">${t(`day.${h.day}`)}${isToday ? ` <span class="today-tag">${t("hours.today")}</span>` : ""}</th>
+      <th scope="row">${t(`day.${h.day}`)}${isToday ? ` <span class="today-tag"><span class="pause-mark" aria-hidden="true"></span>${t("hours.today")}</span>` : ""}</th>
       <td${h.open ? "" : ' class="closed"'}>${value}</td>
     </tr>`;
   }).join("");
 }
 
-function applyStaticImages() {
-  const hero = document.getElementById("hero-img");
-  hero.src = imgUrl(IMAGES.hero.src, 1600);
-  hero.srcset = srcset(IMAGES.hero.src, [800, 1200, 1600, 2400]);
-  hero.alt = IMAGES.hero.alt[currentLang];
+function setImage(el, img, width, widths) {
+  el.src = imgUrl(img.src, width);
+  el.srcset = srcset(img.src, widths);
+  el.alt = img.alt[currentLang];
+  if (img.position) el.style.setProperty("--pos", img.position);
+}
 
-  const about = document.getElementById("about-img");
-  about.src = imgUrl(IMAGES.about.src, 800);
-  about.srcset = srcset(IMAGES.about.src, [500, 800, 1100]);
-  about.alt = IMAGES.about.alt[currentLang];
-  if (IMAGES.about.position) about.style.setProperty("--pos", IMAGES.about.position);
+function applyStaticImages() {
+  setImage(document.getElementById("hero-a"), IMAGES.heroA, 900, [500, 900, 1300]);
+  setImage(document.getElementById("hero-b"), IMAGES.heroB, 900, [500, 900, 1300]);
+  setImage(document.getElementById("services-img"), IMAGES.services, 800, [500, 800, 1100]);
+  setImage(document.getElementById("about-img"), IMAGES.about, 800, [500, 800, 1100]);
 }
 
 function applyLinks() {
@@ -374,6 +367,7 @@ function applyLanguage(lang) {
   document.querySelectorAll("[data-i18n-aria]").forEach(el => { el.setAttribute("aria-label", t(el.dataset.i18nAria)); });
   document.querySelectorAll("[data-i18n-title]").forEach(el => { el.setAttribute("title", t(el.dataset.i18nTitle)); });
   document.querySelectorAll("[data-shop-name]").forEach(el => { el.textContent = SHOP_NAME; });
+  document.querySelectorAll("[data-shop-alt]").forEach(el => { el.alt = SHOP_NAME; });
 
   document.title = t("meta.title");
   document.querySelector('meta[name="description"]').setAttribute("content", t("meta.description"));
@@ -389,23 +383,6 @@ function applyLanguage(lang) {
   renderServices();
   renderGallery();
   renderHours();
-  observeReveals();
-}
-
-/* ---------- Fade-in on scroll ---------- */
-
-const revealObserver = "IntersectionObserver" in window
-  ? new IntersectionObserver(entries => {
-      entries.forEach(e => {
-        if (e.isIntersecting) { e.target.classList.add("is-visible"); revealObserver.unobserve(e.target); }
-      });
-    }, { rootMargin: "0px 0px -8% 0px", threshold: 0.08 })
-  : null;
-
-function observeReveals() {
-  document.querySelectorAll(".reveal:not(.is-visible)").forEach(el => {
-    if (revealObserver) revealObserver.observe(el); else el.classList.add("is-visible");
-  });
 }
 
 /* ---------- Header, menu, sticky book bar ---------- */
@@ -415,6 +392,15 @@ function setupHeader() {
   const onScroll = () => header.classList.toggle("is-scrolled", window.scrollY > 24);
   onScroll();
   window.addEventListener("scroll", onScroll, { passive: true });
+
+  // Small header logo appears once the big hero logo has scrolled under the header
+  const heroLogo = document.querySelector(".hero__logo");
+  if ("IntersectionObserver" in window && heroLogo) {
+    new IntersectionObserver(([e]) => header.classList.toggle("show-logo", !e.isIntersecting),
+      { rootMargin: `-${header.offsetHeight}px 0px 0px 0px` }).observe(heroLogo);
+  } else {
+    header.classList.add("show-logo");
+  }
 
   const toggle = document.querySelector(".menu-toggle");
   const nav = document.getElementById("site-nav");
