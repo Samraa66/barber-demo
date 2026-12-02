@@ -3,8 +3,8 @@
    Monochrome on white, taken from the Pause Barbier logo.
    ========================================================================= */
 :root {
-  --paper:    #ffffff;   /* page background */
-  --mist:     #efeeec;   /* alternate section background (light grey) */
+  --paper:    #f5f4f0;   /* page background: soft off-white */
+  --mist:     #e9e7e2;   /* alternate section background (light grey) */
   --ink:      #161616;   /* text, logo, lines that matter */
   --graphite: #5c5a57;   /* secondary text (AA on white and on mist) */
   --rule:     #d5d2ce;   /* hairlines */
@@ -572,9 +572,9 @@ button { font: inherit; color: inherit; }
 .lightbox {
   width: 100vw; height: 100vh; height: 100dvh; max-width: none; max-height: none;
   margin: 0; padding: 0; border: 0;
-  background: rgba(255, 255, 255, .98); color: var(--ink);
+  background: rgba(245, 244, 240, .98); color: var(--ink);
 }
-.lightbox::backdrop { background: rgba(255, 255, 255, .9); }
+.lightbox::backdrop { background: rgba(245, 244, 240, .9); }
 .lightbox-open { overflow: hidden; }
 
 .lightbox__stage { position: absolute; inset: 64px 0 88px; display: grid; place-items: center; padding: 0 1rem; }

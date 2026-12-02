@@ -62,7 +62,7 @@ The French speaks to the visitor as "tu" everywhere. Keep it that way when addin
 The about text is a placeholder: replace it with Zakaria's own words.
 
 ## Colours & fonts
-The palette is black-and-white, taken from the logo: CSS variables at the top of `styles.css` (`--paper` white, `--mist` light grey sections, `--ink` text, `--graphite` secondary text, `--rule` hairlines).
+The palette is black-and-white, taken from the logo: CSS variables at the top of `styles.css` (`--paper` soft off-white `#f5f4f0`, `--mist` light grey sections, `--ink` text, `--graphite` secondary text, `--rule` hairlines).
 One font, Jost (a geometric sans close to the logo's lettering), loaded from Google Fonts in `index.html`.
 
 ## Deploy to Netlify
