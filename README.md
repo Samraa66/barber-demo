@@ -24,11 +24,14 @@ To add a service, add a line to `SERVICES` with a new `id`, then add `services.<
 - `CONTACT` holds the phone number (display text and `tel:` number), Instagram, WhatsApp (`https://wa.me/1514…`, digits only) and email.
 
 ## Logo
-The logo is `images/logo.png` (dark on transparent, used in the header, the top of the page and the footer).
-It was cut from a WhatsApp image, so it's only 529 px wide: ask the client for the original file (SVG or a large PNG) and drop it in with the same name.
+- `images/logo.svg` is the logo traced to vector from the client's image, so it stays sharp at any size. It's used in the header and, full width, at the bottom of the page.
+- The big logo at the top of the page is the same drawing written straight into `index.html`, so its razor blade (`logo-svg__blade`) can swing open when the page loads. If the logo ever changes, replace that `<svg>` too.
+- `images/logo.png` is kept for Google (schema.org) and the link preview.
+- If the client has the original logo file (SVG or a large PNG), swap it in: it'll be cleaner than the trace.
 
 ## Change photos
 All image URLs are in `IMAGES` in `script.js`: `heroA` and `heroB` (the two tall photos at the top, which echo the two bars of the logo), `services`, `about`, `band` (the full-width photo before the questions) and 8 gallery photos, each with French and English alt text.
+- On a computer the 8 gallery photos are shown as tall bars side by side (like the logo's pause bars), and the one being pointed at widens. On phones they're a grid.
 - Unsplash links are resized automatically.
 - For the client's own photos, put them in an `images/` folder and use paths like `"images/cut-1.jpg"`.
 - Optional: `position: "35% center"` chooses which part of a photo stays visible when it's cropped.

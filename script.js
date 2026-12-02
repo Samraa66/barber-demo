@@ -426,7 +426,7 @@ function renderGallery() {
     <li class="gallery__item">
       <button type="button" class="gallery__btn" data-index="${i}" aria-label="${t("gallery.open")} ${i + 1}: ${img.alt[currentLang]}">
         <img src="${imgUrl(img.src, 600)}" srcset="${srcset(img.src, [400, 600, 900])}"
-             sizes="${i === 0 || i === 7 ? "(min-width: 900px) 50vw, 100vw" : "(min-width: 900px) 25vw, 50vw"}" alt="${img.alt[currentLang]}"
+             sizes="${i === 0 || i === 7 ? "(min-width: 900px) 36vw, 100vw" : "(min-width: 900px) 36vw, 50vw"}" alt="${img.alt[currentLang]}"
              loading="lazy" decoding="async" width="600" height="750">
       </button>
     </li>`).join("");

@@ -177,7 +177,8 @@ button { font: inherit; color: inherit; }
 }
 
 .hero__brand { text-align: center; display: grid; justify-items: center; }
-.hero__logo img { width: min(70vw, 320px); }
+.hero__logo { width: min(74vw, 340px); }
+.logo-svg { display: block; width: 100%; height: auto; overflow: visible; color: var(--ink); }
 .hero__tagline {
   max-width: 30ch; margin: 1.5rem 0 .75rem;
   color: var(--graphite); font-weight: 300; font-size: 1.125rem; line-height: 1.5;
@@ -211,21 +212,25 @@ button { font: inherit; color: inherit; }
     padding-bottom: 2rem;
   }
   .hero__brand { justify-items: start; text-align: left; padding-left: 2vw; }
-  .hero__logo img { width: clamp(260px, 26vw, 360px); }
+  .hero__logo { width: clamp(300px, 30vw, 460px); }
   .hero__tagline { margin: 2rem 0 1rem; font-size: 1.25rem; }
   .hero__status { margin-bottom: 2.25rem; }
   .hero__bars { gap: 12px; }
   .hero__bar { height: calc(100svh - var(--header-h) - 3.5rem); min-height: 520px; max-height: 900px; }
 }
 
-/* One page-load moment: the logo settles, then the two bars rise into place */
+/* One page-load moment: the logo settles, the two bars rise into place,
+   then the razor in the logo's A flicks open around its pivot pin */
+.logo-svg__blade { transform-box: view-box; transform-origin: 147.9px 22.15px; }
 @media (prefers-reduced-motion: no-preference) {
   .hero__brand { animation: fade-in .9s var(--ease) both; }
   .hero__bar { animation: bar-rise 1.1s var(--ease) both; animation-delay: .25s; }
   .hero__bar + .hero__bar { animation-delay: .4s; }
+  .hero__logo .logo-svg__blade { animation: razor-open 1.1s cubic-bezier(.3, 1.45, .45, 1) .95s both; }
 }
 @keyframes fade-in { from { opacity: 0; } }
 @keyframes bar-rise { from { clip-path: inset(100% 0 0 0); } to { clip-path: inset(0 0 0 0); } }
+@keyframes razor-open { from { transform: rotate(-54deg); } }
 
 /* =========================================================================
    Sections — shared
@@ -298,11 +303,14 @@ button { font: inherit; color: inherit; }
 .gallery__item:first-child, .gallery__item:last-child { grid-column: span 2; }
 .gallery__item:first-child .gallery__btn, .gallery__item:last-child .gallery__btn { aspect-ratio: 3 / 2; }
 
+/* Desktop: eight tall bars side by side, the logo's pause bars repeated.
+   The one being pointed at widens to show the whole photo. */
 @media (min-width: 900px) {
-  .gallery__grid { grid-template-columns: repeat(4, minmax(0, 1fr)); gap: 8px; }
-  .gallery__item:first-child { grid-row: span 2; }
-  .gallery__item:first-child .gallery__btn { aspect-ratio: auto; }
-  .gallery__item:last-child .gallery__btn { aspect-ratio: auto; }
+  .gallery__grid { display: flex; gap: 8px; height: clamp(460px, 74vh, 760px); }
+  .gallery__item { flex: 1 1 0; min-width: 0; transition: flex-grow .7s var(--ease); }
+  .gallery__item:hover, .gallery__item:focus-within { flex-grow: 3.5; }
+  .gallery__item .gallery__btn, .gallery__item:first-child .gallery__btn, .gallery__item:last-child .gallery__btn { aspect-ratio: auto; height: 100%; }
+  .gallery__btn:hover img { transform: none; }
 }
 
 /* =========================================================================
@@ -429,12 +437,12 @@ button { font: inherit; color: inherit; }
    ========================================================================= */
 .site-footer { padding: 3rem 0 2rem; border-top: 1px solid var(--rule); }
 
-.footer__inner { display: grid; gap: 2rem; justify-items: center; text-align: center; }
+.footer__inner { display: grid; gap: 1.5rem; justify-items: center; text-align: center; }
 .footer__info { margin: 0; font-size: .875rem; color: var(--graphite); line-height: 1.6; }
 
-.footer__logo { display: flex; align-items: center; gap: 1.5rem; width: 100%; }
-.footer__logo::before, .footer__logo::after { content: ""; flex: 1; height: 1px; background: var(--ink); opacity: .55; }
-.footer__logo img { width: 120px; }
+/* The logo across the full width, as the last thing on the page */
+.footer__mark { display: block; margin-top: clamp(2.5rem, 7vw, 5rem); }
+.footer__mark img { width: 100%; }
 
 .footer__social { display: flex; gap: .5rem; }
 .footer__social a { display: grid; place-items: center; width: 44px; height: 44px; }
@@ -449,7 +457,7 @@ button { font: inherit; color: inherit; }
 .footer__bottom a { text-underline-offset: 4px; }
 
 @media (min-width: 900px) {
-  .footer__inner { grid-template-columns: 1fr 2fr 1fr; justify-items: stretch; text-align: left; align-items: center; }
+  .footer__inner { grid-template-columns: 1fr 1fr; justify-items: stretch; text-align: left; align-items: center; }
   .footer__social { justify-content: flex-end; }
 }
 
