@@ -5,12 +5,12 @@
   <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
   <!-- SEO / sharing: crawlers don't run JavaScript, so the shop name is written out here too -->
   <title>Pause Barbier — Barbier à Montréal</title>
-  <meta name="description" content="Pause Barbier, barbier à Montréal. Coupes, dégradés, taille de barbe et service à domicile. Réservez en ligne.">
+  <meta name="description" content="Pause Barbier, barbier à Montréal. Coupes, dégradés, taille de barbe et service à domicile. Réservation en ligne.">
   <meta name="theme-color" content="#ffffff">
 
   <meta property="og:type" content="website">
   <meta property="og:title" content="Pause Barbier — Barbier à Montréal">
-  <meta property="og:description" content="Coupes, dégradés, taille de barbe et service à domicile à Montréal. Réservez en ligne.">
+  <meta property="og:description" content="Coupes, dégradés, taille de barbe et service à domicile à Montréal. Réservation en ligne.">
   <meta property="og:image" content="https://samraa66.github.io/barber-demo/images/og.png">
   <meta property="og:locale" content="fr_CA">
   <meta property="og:locale:alternate" content="en_CA">
@@ -26,7 +26,7 @@
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
   <link rel="preconnect" href="https://images.unsplash.com">
   <link href="https://fonts.googleapis.com/css2?family=Jost:wght@300;400;500&display=swap" rel="stylesheet">
-  <link rel="stylesheet" href="styles.css?v=6">
+  <link rel="stylesheet" href="styles.css?v=7">
   <script>document.documentElement.classList.add("js");</script>
 </head>
 <body>
@@ -101,34 +101,15 @@
       </div>
     </section>
 
-    <!-- ===== 3. The ritual: what an appointment looks like, in order ===== -->
-    <section id="ritual" class="section ritual">
-      <div class="container">
-        <div class="section__head">
-          <h2 class="section__title" data-i18n="ritual.title">Le rituel</h2>
-          <p class="section__intro" data-i18n="ritual.intro"></p>
-        </div>
-        <ol class="ritual__steps">
-          <li class="ritual__step"><span class="ritual__num" aria-hidden="true">1</span><h3 class="ritual__title" data-i18n="ritual.s1.t"></h3><p data-i18n="ritual.s1.d"></p></li>
-          <li class="ritual__step"><span class="ritual__num" aria-hidden="true">2</span><h3 class="ritual__title" data-i18n="ritual.s2.t"></h3><p data-i18n="ritual.s2.d"></p></li>
-          <li class="ritual__step"><span class="ritual__num" aria-hidden="true">3</span><h3 class="ritual__title" data-i18n="ritual.s3.t"></h3><p data-i18n="ritual.s3.d"></p></li>
-          <li class="ritual__step"><span class="ritual__num" aria-hidden="true">4</span><h3 class="ritual__title" data-i18n="ritual.s4.t"></h3><p data-i18n="ritual.s4.d"></p></li>
-        </ol>
-      </div>
-    </section>
-
-    <!-- ===== 4. Gallery ===== -->
+    <!-- ===== 3. Gallery ===== -->
     <section id="gallery" class="section gallery">
       <div class="container">
-        <div class="section__head">
-          <h2 class="section__title" data-i18n="gallery.title">Galerie</h2>
-          <p class="section__intro" data-i18n="gallery.intro"></p>
-        </div>
+        <h2 class="section__title section__head" data-i18n="gallery.title">Galerie</h2>
         <ul id="gallery-grid" class="gallery__grid"></ul>
       </div>
     </section>
 
-    <!-- ===== 5. About ===== -->
+    <!-- ===== 4. About ===== -->
     <section id="about" class="section about">
       <div class="container about__layout">
         <figure class="about__photo">
@@ -139,31 +120,16 @@
           <h2 class="section__title" data-i18n="about.title"></h2>
           <p data-i18n="about.p1"></p>
           <p data-i18n="about.p2"></p>
-          <p class="about__sign" data-i18n="about.sign"></p>
         </div>
       </div>
     </section>
 
-    <!-- ===== 6. Hours & area ===== -->
-    <section id="hours" class="section hours">
-      <div class="container hours__layout">
-        <div class="hours__info">
-          <h2 class="section__title" data-i18n="hours.title">Heures et secteur</h2>
-          <table class="hours__table">
-            <caption class="visually-hidden" data-i18n="hours.caption">Heures d'ouverture</caption>
-            <tbody id="hours-body"></tbody>
-          </table>
-          <p class="hours__area" data-i18n="hours.area"></p>
-          <p class="hours__private" data-i18n="hours.private"></p>
-        </div>
-        <div class="hours__map">
-          <iframe id="map" data-i18n-title="hours.mapTitle" title="Carte du secteur desservi"
-                  loading="lazy" referrerpolicy="no-referrer-when-downgrade"></iframe>
-        </div>
-      </div>
-    </section>
+    <!-- ===== Full-width photo ===== -->
+    <figure class="band">
+      <img id="band-img" alt="" loading="lazy" decoding="async" width="2400" height="1200" sizes="100vw">
+    </figure>
 
-    <!-- ===== 7. FAQ ===== -->
+    <!-- ===== 5. FAQ ===== -->
     <section id="faq" class="section faq">
       <div class="container faq__layout">
         <h2 class="section__title" data-i18n="faq.title">Questions fréquentes</h2>
@@ -177,28 +143,43 @@
       </div>
     </section>
 
-    <!-- ===== 8. Contact ===== -->
+    <!-- ===== 6. Contact: hours, ways to reach, map ===== -->
     <section id="contact" class="section contact">
-      <div class="container contact__layout">
-        <div class="contact__intro">
-          <h2 class="section__title" data-i18n="contact.title"></h2>
-          <p class="section__intro" data-i18n="contact.intro"></p>
-          <a class="btn btn--line" data-book href="#contact" data-i18n="bookNow">Prendre rendez-vous</a>
+      <div class="container">
+        <h2 class="section__title section__head" data-i18n="contact.title">Contact</h2>
+        <div class="contact__layout">
+          <div id="hours" class="contact__col">
+            <h3 class="contact__sub" data-i18n="hours.title">Heures</h3>
+            <table class="hours__table">
+              <caption class="visually-hidden" data-i18n="hours.caption">Heures d'ouverture</caption>
+              <tbody id="hours-body"></tbody>
+            </table>
+            <p class="hours__area" data-i18n="hours.area"></p>
+            <p class="hours__private" data-i18n="hours.private"></p>
+          </div>
+          <div class="contact__col">
+            <h3 class="contact__sub" data-i18n="contact.reach">Me joindre</h3>
+            <ul class="contact__list">
+              <li><a id="contact-phone" class="contact__row" href="#">
+                <span class="contact__label" data-i18n="contact.phone">Téléphone</span>
+                <span class="contact__value"></span></a></li>
+              <li><a id="contact-instagram" class="contact__row" href="#" target="_blank" rel="noopener">
+                <span class="contact__label" data-i18n="contact.instagram">Instagram</span>
+                <span class="contact__value"></span></a></li>
+              <li><a id="contact-whatsapp" class="contact__row" href="#" target="_blank" rel="noopener">
+                <span class="contact__label" data-i18n="contact.whatsapp">WhatsApp</span>
+                <span class="contact__value" data-i18n="contact.whatsappText"></span></a></li>
+              <li><a id="contact-email" class="contact__row" href="#">
+                <span class="contact__label" data-i18n="contact.email">Courriel</span>
+                <span class="contact__value"></span></a></li>
+            </ul>
+            <a class="btn btn--line contact__book" data-book href="#contact" data-i18n="bookNow">Prendre rendez-vous</a>
+          </div>
         </div>
-        <ul class="contact__list">
-          <li><a id="contact-phone" class="contact__row" href="#">
-            <span class="contact__label" data-i18n="contact.phone">Téléphone</span>
-            <span class="contact__value"></span></a></li>
-          <li><a id="contact-instagram" class="contact__row" href="#" target="_blank" rel="noopener">
-            <span class="contact__label" data-i18n="contact.instagram">Instagram</span>
-            <span class="contact__value"></span></a></li>
-          <li><a id="contact-whatsapp" class="contact__row" href="#" target="_blank" rel="noopener">
-            <span class="contact__label" data-i18n="contact.whatsapp">WhatsApp</span>
-            <span class="contact__value" data-i18n="contact.whatsappText"></span></a></li>
-          <li><a id="contact-email" class="contact__row" href="#">
-            <span class="contact__label" data-i18n="contact.email">Courriel</span>
-            <span class="contact__value"></span></a></li>
-        </ul>
+        <div class="contact__map">
+          <iframe id="map" data-i18n-title="hours.mapTitle" title="Carte du secteur desservi"
+                  loading="lazy" referrerpolicy="no-referrer-when-downgrade"></iframe>
+        </div>
       </div>
     </section>
   </main>
@@ -278,6 +259,6 @@
     </button>
   </dialog>
 
-  <script src="script.js?v=5" defer></script>
+  <script src="script.js?v=6" defer></script>
 </body>
 </html>

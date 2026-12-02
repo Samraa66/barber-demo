@@ -27,7 +27,7 @@ The logo is `images/logo.png` (dark on transparent, used in the header, the top 
 It was cut from a WhatsApp image, so it's only 529 px wide: ask the client for the original file (SVG or a large PNG) and drop it in with the same name.
 
 ## Change photos
-All image URLs are in `IMAGES` in `script.js`: `heroA` and `heroB` (the two tall photos at the top, which echo the two bars of the logo), `services`, `about` and 8 gallery photos, each with French and English alt text.
+All image URLs are in `IMAGES` in `script.js`: `heroA` and `heroB` (the two tall photos at the top, which echo the two bars of the logo), `services`, `about`, `band` (the full-width photo before the questions) and 8 gallery photos, each with French and English alt text.
 - Unsplash links are resized automatically.
 - For the client's own photos, put them in an `images/` folder and use paths like `"images/cut-1.jpg"`.
 - Optional: `position: "35% center"` chooses which part of a photo stays visible when it's cropped.
@@ -50,6 +50,8 @@ The line under the tagline ("Ouvert aujourd'hui jusqu'à 19 h" or "En pause. De 
 All text is in the `translations` object in `script.js`, with `fr` and `en` side by side and the same keys in each.
 `{name}`, `{area}` and `{barber}` are filled in automatically.
 French is the default. The visitor's choice is remembered in `localStorage`.
+The French speaks to the visitor as "tu" everywhere. Keep it that way when adding text.
+The about text is a placeholder: replace it with Zakaria's own words.
 
 ## Colours & fonts
 The palette is black-and-white, taken from the logo: CSS variables at the top of `styles.css` (`--paper` white, `--mist` light grey sections, `--ink` text, `--graphite` secondary text, `--rule` hairlines).
